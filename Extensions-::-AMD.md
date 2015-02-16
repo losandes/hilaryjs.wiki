@@ -11,3 +11,5 @@ scope.require(['myFactory'], function (factory) {
     factory('hello world!');
 });
 ```
+
+Also see [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/Referencing-Hilary-in-the-Browser) for installation instructions.
