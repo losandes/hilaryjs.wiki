@@ -12,6 +12,5 @@
 7. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 
 
-***
 ## Extensions
 * [AMD](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-AMD)
