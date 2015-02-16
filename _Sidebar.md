@@ -1,5 +1,4 @@
 ##Getting Started
-***
 
 1. [Introduction](https://github.com/Acatar/hilaryjs/wiki)
 2. [Installing Hilary in Node.js](https://github.com/Acatar/hilaryjs/wiki/Installing-Hilary-in-Node.js)
