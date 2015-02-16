@@ -1,5 +1,7 @@
 There are several before and after events that you can tie into, to extend Hilary or to impact all registrations or resolutions.  All of these events can be leveraged by registering a function with the appropriate key name.
 
+You can register multiple handlers per-event. Each time you register an event, an additional handler is registered to be fired upon that event.
+
 ###The before register event
 
 Before a module is registered, the "hilary::before::register" event is fired, if a function is registered. It accepts three arguments:
