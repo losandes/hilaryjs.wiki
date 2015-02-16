@@ -1,0 +1,96 @@
+There are several before and after events that you can tie into, to extend hilary.  All of these events can be leveraged by registering a function with the appropriate key name.
+
+###The before register event
+
+Before a module is registered, the "hilary::before::register" event is fired, if a function is registered. It accepts three arguments:
+
+```
+@param container: the current container
+@param moduleName (string): the name of the module
+@param moduleDefinition (object literal, function, or HilaryModule): the module definition
+```
+
+```JavaScript
+scope.registerEvent('hilary::before::register', function(container, moduleName, moduleDefinition) {
+    $(document).trigger('registering::' + moduleName);
+});
+```
+
+###The after register event
+
+After a module is registered, the "hilary::after::register" event is fired, if a funciton is registered. It accepts the same arguments as the "hilary::before::register" event.
+```JavaScript
+scope.registerEvent('hilary::after::register', function(container, moduleName, moduleDefinition) {
+    $(document).trigger('registered::' + moduleName);
+});
+```
+
+###The before resolve event
+
+Before a module is resolved, the "hilary::before::resolve" event is fired, if a function is registered. This module accepts three arguments:
+
+```
+@param container: the current container
+@param moduleName (string): the qualified name that the module can be located by in the container
+```
+
+```JavaScript
+scope.registerEvent('hilary::before::resolve', function(container, moduleName) {
+    $(document).trigger('resolving::' + moduleName);
+});
+```
+
+###The after resolve event
+
+After the module(s) are resolved, the "hilary::after::resolve" event is fired, if a function is registered. It accepts the same arguments as the "hilary::before::resolve" event.
+
+```JavaScript
+scope.registerEvent('hilary::after::resolve', function(container, moduleName) {
+    $(document).trigger('resolved::' + moduleName);
+});
+```
+###The before new child event
+
+Before a new child container is created, the "hilary::before::new::child" event is fired, if a function is registered. It accepts two arguments:
+
+```
+@param container: the current container
+@param options: any options that were passed into createChildContainer
+```
+
+```JavaScript
+scope.registerEvent('hilary::before::new::child', function (container, options) {
+    $(document).trigger('creatingChildContainer');
+});
+```
+
+###The after new child event
+
+After a new child container is created, the "hilary::after::new::child" event is fired, if a function is registered. It accepts three arguments:
+
+```
+@param container: the current container
+@param options: any options that were passed into createChildContainer
+@param child: the new child hilary instance
+```
+
+```JavaScript
+scope.registerEvent('hilary::after::new::child', function (container, options, child) {
+    $(document).trigger('createdChildContainer');
+});
+```
+
+###Limiting an event to one execution
+
+Sometimes we only want an eventHandler to be executed once. All event handlers that are registered in Hilary can be configured to behave this way by adding a ``once`` property to the eventHandler.
+
+```JavaScript
+var eventHandler = function(container, moduleName) {
+    if (moduleName === 'someAsyncModule') {
+        // do something
+    }
+};
+eventHandler.once = true;
+
+scope.registerEvent('hilary::after::resolve', eventHandler);
+```
