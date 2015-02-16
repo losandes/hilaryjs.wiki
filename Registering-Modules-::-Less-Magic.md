@@ -1,17 +1,17 @@
 If you want more control over the Dependency Inversion, we recommend using the ``lessMagic`` argument. This replaces the ``register`` and ``resolve`` arguments with simpler counterparts, and gives you more control over auto-resolution.
 
 ```JavaScript
-var hilary = new Hilary({ lessMagic: true });
+var scope = new Hilary({ lessMagic: true });
 
-hilary.register('myModule', function() {
+scope.register('myModule', function() {
     return 'hello world!';
 });
 
-hilary.register('myFactory', function(expectation) {
+scope.register('myFactory', function(expectation) {
     return expectation;
 });
 
-hilary.register('myOtherModule', {
+scope.register('myOtherModule', {
     message: 'do something!'
 });
 ```
@@ -21,7 +21,7 @@ Notice these three examples match the AMD style examples above, however there is
 You can still take advantage of auto-resolution if you want to: by registering a HilaryModule. HilaryModules accept two arguments: a dependency array, and a module definition. The dependency array should include the name of the modules that the current module depends on. The module definition should accept the resolved modules as arguments, in the same order that they are listed in the dependency array.
 
 ```JavaScript
-hilary.register('myHilaryModule', new HilaryModule(['myModule', 'myFactory', 'myOtherModule'],
+scope.register('myHilaryModule', new HilaryModule(['myModule', 'myFactory', 'myOtherModule'],
     function (myModule, myFactory, myOtherModule) {
         return {
             go: function () {
