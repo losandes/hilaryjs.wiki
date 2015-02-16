@@ -1,4 +1,4 @@
-Resolving modules simply returns the registered function or object.  Invocation is in the scope of the caller.  We recommend doing all resolving in a single module (i.e. compositionRoot.js). Building on the registration example from above:
+Resolving modules simply returns the registered function or object. We recommend doing all resolving in a single module (i.e. compositionRoot.js). Building on the registration example from above:
 
 ```JavaScript
 scope.resolve(['myModule', 'myFactory', 'myOtherModule'],
