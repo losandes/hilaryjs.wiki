@@ -1,4 +1,4 @@
-##Creating containers
+### Creating containers
 We create containers (scopes) to compartmentalize our modules. it is normal to have a single container for an app, but you can also create as many containers as needed. Creating a container is simple:
 
 ```JavaScript
@@ -18,7 +18,7 @@ var scope = new Hilary({
 
 > One of the benefits of scope is that you can isolate libraries from one another. Using standard AMD, all libraries are registered on shared container, where naming collisions can still occur. Scope gives you the ability to protect your namespace.
 
-##Creating child containers
+### Creating child containers
 Containers may also have child containers, for nested scoping.
 
 ```JavaScript
