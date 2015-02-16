@@ -22,6 +22,7 @@ scope.autoRegister(require('./myModule'));
 You can use ``autoRegister`` with objects and arrays, to support Node indexes. Suppose you have a controllers folder with an index file that exports the following:
 
 ```JavaScript
+// index.js
 module.exports = [
     require('./homeController.js'),
     require('./fooController.js')
@@ -31,6 +32,7 @@ module.exports = [
 **===OR===**
 
 ```JavaScript
+// index.js
 module.exports = {
     homeController: require('./homeController.js'),
     fooController: require('./fooController.js')
