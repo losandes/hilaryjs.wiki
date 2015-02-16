@@ -13,5 +13,5 @@
 
 
 ***
-
+## Extensions
 * [AMD](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-AMD)
