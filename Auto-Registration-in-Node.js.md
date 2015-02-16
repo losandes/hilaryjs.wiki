@@ -28,7 +28,7 @@ module.exports = [
 ];
 ```
 
-*===OR===*
+**===OR===**
 
 ```JavaScript
 module.exports = {
