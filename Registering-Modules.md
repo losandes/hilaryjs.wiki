@@ -1,5 +1,3 @@
-##Registering modules
-
 We register single modules by name. There are several options for registering modules. This first example has no dependencies and will be executed upon being resolved.
 
 ```JavaScript
