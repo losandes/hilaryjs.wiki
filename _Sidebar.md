@@ -8,6 +8,7 @@
     * [Auto-Registration in Node.js](https://github.com/Acatar/hilaryjs/wiki/Auto-Registration-in-Node.js)
     * [With Less Magic](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Less-Magic)
 6. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
+    * [With Less Magic](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Less-Magic)
 7. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 
 
