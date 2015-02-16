@@ -1,4 +1,4 @@
-With AMD, registrations look like this:
+With the AMD extension, you can register modules, according to the AMD spec:
 
 ```JavaScript
 // with AMD, functions are executed when they are resolved
