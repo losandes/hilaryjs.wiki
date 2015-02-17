@@ -5,20 +5,12 @@ The scope that is provided is equivalent of ``this`` (Hilary's internal scope). 
 Here is an example extension that simply logs the registration out to the console after registering a new module:
 
 ```JavaScript
-(function (exports, Hilary) {
-    "use strict";
-    
-    Hilary.extend('helloRegister', function (scope) {
-        return function (moduleName, dependencies, factory) {
-            scope.register(moduleName, dependencies, factory);
-            console.log('registered', moduleName);
-        };
-    });
-
-}(
-    (typeof module !== 'undefined' && module.exports) ? module.exports : window,
-    (typeof module !== 'undefined' && module.exports) && require ? require('hilary') : window.Hilary
-));
+Hilary.extend('helloRegister', function (scope) {
+    return function (moduleName, dependencies, factory) {
+        scope.register(moduleName, dependencies, factory);
+        console.log('registered', moduleName);
+    };
+});
 ```
 
 Using your extensions is just like using any other Hilary features.
