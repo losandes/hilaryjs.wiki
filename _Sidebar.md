@@ -15,4 +15,5 @@
 
 
 ## Extensions
+*[Extending Hilary](https://github.com/Acatar/hilaryjs/wiki/Extending-Hilary)
 * [AMD](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-AMD)
