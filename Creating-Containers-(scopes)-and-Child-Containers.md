@@ -16,7 +16,7 @@ var scope = new Hilary({
 });
 ```
 
-> One of the benefits of scope is that you can isolate libraries from one another. Using standard AMD, all libraries are registered on shared container, where naming collisions can still occur. Scope gives you the ability to protect your namespace.
+> One of the benefits of scope is that you can isolate libraries from one another. Using standard AMD, all libraries are registered on a shared container, where naming collisions can still occur. Scope gives you the ability to protect your namespace.
 
 ### Creating child containers
 Containers may also have child containers, for nested scoping.
