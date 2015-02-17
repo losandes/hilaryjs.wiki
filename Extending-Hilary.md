@@ -9,9 +9,9 @@ Here is an example extension that simply logs the registration out to the consol
     "use strict";
     
     Hilary.extend('helloRegister', function (scope) {
-        return function (name, factory) {
-            scope.register(name, factory);
-            console.log('registered', name);
+        return function (moduleName, dependencies, factory) {
+            scope.register(moduleName, dependencies, factory);
+            console.log('registered', moduleName);
         };
     });
 
