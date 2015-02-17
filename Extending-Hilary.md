@@ -2,7 +2,7 @@ Hilary is designed from the ground up to be extensible. To extend Hilary, use th
 
 The scope that is provided is equivalent of ``this`` (Hilary's internal scope). From the scope, you can access Hilary features, such as ``register`` and ``resolve``. Once your extension is registered on Hilary, all newly created Hilary instances will include your extension.
 
-Here is an example extension that simple logs the registration out to the console after registering a new module:
+Here is an example extension that simply logs the registration out to the console after registering a new module:
 
 ```JavaScript
 (function (exports, Hilary) {
