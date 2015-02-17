@@ -26,4 +26,4 @@ var scope = new Hilary(),
     child = scope.createChildContainer();
 ```
 
-> Example uses of nested scoping include: tenant specific configurations, different scope lifetimes(i.e application lifetime and request lifetime), service-oriented scopes, and more.
+> Example uses of nested scoping include: tenant specific configurations, different scope lifetimes (i.e application lifetime and request lifetime), service-oriented scopes, and more.
