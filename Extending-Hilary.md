@@ -22,3 +22,12 @@ app.helloRegister('hello', function () {
     console.log('hello world!');
 });
 ```
+
+### Initialization
+You can also add events that will be executed each time a Hilary instance is created. The events receive the same scope that extensions do. A second argument is also passed, giving access to the config/options.
+
+```JavaScript
+Hilary.onInit(function (scope, config) {
+    $(document).trigger('hilary::initialized', [{ scope: scope, config: config }]);
+});
+```
