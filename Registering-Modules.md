@@ -1,4 +1,4 @@
-We register single modules by name. There are several options for registering modules. This first example has no dependencies and will be executed upon being resolved.
+Modules are typically registered by name and, when named, must return a value. There are several options for registering modules. This first example has no dependencies and will be executed upon being resolved.
 
 ```JavaScript
 scope.register('myModule', function() {
