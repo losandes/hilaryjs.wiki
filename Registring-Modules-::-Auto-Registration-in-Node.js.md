@@ -42,5 +42,5 @@ module.exports = {
 Then you can just ``autoRegister`` the entire index:
 
 ```JavaScript
-hilary.autoRegister('./controllers');
+scope.autoRegister('./controllers');
 ```
