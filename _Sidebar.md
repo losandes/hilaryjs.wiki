@@ -11,8 +11,8 @@
 6. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
     * [Using AMD require](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Using-AMD-require)
     * [With Less Magic](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Less-Magic)
-7. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
-8. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
+7. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
+8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
 
 ## Extensions
