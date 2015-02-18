@@ -11,3 +11,9 @@ scope.register('mySingletonCtor', function () {
 // app.js
 scope.register('mySingleton', scope.resolve('mySingletonCtor'));
 ```
+
+Maybe you're writing a node express app, and you want a single instance of express to be used by your modules:
+
+```JavaScript
+scope.register('app', express());
+```
