@@ -18,3 +18,4 @@
 ## Extensions
 * [Extending Hilary](https://github.com/Acatar/hilaryjs/wiki/Extending-Hilary)
 * [AMD](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-AMD)
+* [jQuery Event Emitter](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-jQuery-Event-Emitter)
