@@ -3,3 +3,4 @@
 1. [Introduction](https://github.com/Acatar/hilaryjs/wiki)
 
 ##Version 1
+[TOC](https://github.com/Acatar/hilaryjs/wiki/Version-1)
