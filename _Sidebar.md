@@ -1,6 +1,8 @@
 ##Getting Started
 
 1. [Introduction](https://github.com/Acatar/hilaryjs/wiki)
+
+##Version 1 (old)
 2. [Installing Hilary in Node.js](https://github.com/Acatar/hilaryjs/wiki/Installing-Hilary-in-Node.js)
 3. [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/Referencing-Hilary-in-the-Browser)
 4. [Creating Containers (scopes) and Child Containers](https://github.com/Acatar/hilaryjs/wiki/Creating-Containers-(scopes)-and-Child-Containers)
