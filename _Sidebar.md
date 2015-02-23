@@ -4,7 +4,7 @@
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
 
-## Version 1 Extensions
+## Extensions
 * [Extending Hilary](https://github.com/Acatar/hilaryjs/wiki/Extending-Hilary)
 * [AMD](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-AMD)
 * [jQuery Event Emitter](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-jQuery-Event-Emitter)
