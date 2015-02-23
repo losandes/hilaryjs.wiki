@@ -4,7 +4,7 @@ Hilary supports Async versions of all registration and auto-registration options
 var scope = new Hilary().useAsync(async);
 ```
 
-The async version of ``register`` is ``registerAsync``. It returns the current scope for chainability, and accepts a ``callback`` as a second argument, so you can handle errors and successes.
+The async version of each function is appended with ``Async``. For instance, the async version of ``register`` is ``registerAsync``. The async functions return the current scope for chainability. They also accept a ``callback`` argument, so you can handle errors and successes.
 
 ```JavaScript
 scope.registerAsync({
@@ -13,6 +13,16 @@ scope.registerAsync({
         return 'do something!';
     }
 }, function (err, scope) {
+    if (err) {
+        // failed :(
+    } else {
+        // success!
+    }
+});
+```
+
+```JavaScript
+scope.autoRegisterAsync(require('./controllers'), function (err, scope) {
     if (err) {
         // failed :(
     } else {
