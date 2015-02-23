@@ -16,6 +16,7 @@ Once you install Hilary, you can require the constructor and create new scopes. 
 
 ```JavaScript
 var Hilary = require('hilary'),
+    // require async.js (https://github.com/caolan/async)
     async = require('async'),
     // a regular Hilary instance
     scope = new Hilary(),
