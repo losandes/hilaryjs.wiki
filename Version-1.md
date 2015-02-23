@@ -2,7 +2,7 @@
 3. [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/v1-Referencing-Hilary-in-the-Browser)
 4. [Creating Containers (scopes) and Child Containers](https://github.com/Acatar/hilaryjs/wiki/v1-Creating-Containers-(scopes)-and-Child-Containers)
 5. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/v1-Registering-Modules)
-    * [Auto-Registration in Node.js](https://github.com/Acatar/hilaryjs/wiki/Registring-Modules-::-Auto-Registration-in-Node.js)
+    * [Auto-Registration in Node.js](https://github.com/Acatar/hilaryjs/wiki/v1-Registring-Modules-::-Auto-Registration-in-Node.js)
     * [Using AMD define](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Using-AMD-define)
     * [With Less Magic](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Less-Magic)
 6. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
