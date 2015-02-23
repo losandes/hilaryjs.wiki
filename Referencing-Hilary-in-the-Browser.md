@@ -35,7 +35,7 @@ var scope = new Hilary().useAsync(async);
 ```
 
 ### Multiple extensions:
-You can chain them together:
+The extensions are chainable:
 
 ```HTML
 <script src="async.js"></script>
