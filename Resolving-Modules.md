@@ -11,7 +11,7 @@ var myModule = scope.resolve('myModule');
 You can also resolve arrays of dependencies:
 
 ```JavaScript
-scope.resolve(['myModule', 'myFactory', 'myOtherModule'],
+scope.resolveMany(['myModule', 'myFactory', 'myOtherModule'],
     function (myModule, myFactory, myOtherModule) {
         console.log(myModule);                       // prints 'do something!'
         console.log(myFactory('expect something!')); // prints 'expect something!'
