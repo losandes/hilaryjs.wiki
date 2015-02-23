@@ -4,6 +4,7 @@
 2. [Installing Hilary in Node.js](https://github.com/Acatar/hilaryjs/wiki/Installing-Hilary-in-Node.js)
 3. [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/Referencing-Hilary-in-the-Browser)
 4. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules)
+    * [Auto Registration](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Auto-Registration-in-Node.js)
 5. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
 6. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
