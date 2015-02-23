@@ -106,7 +106,7 @@ scope.register({
 });
 ```
 
-Some developers say not to do it the way I'll demonstrate next, because lazy loading your modules can block the thread and cause other issues, but there are cases where this may be more desirable:
+Some developers say not to do it the way I'll demonstrate next, because lazy loading your modules can block the thread and cause other issues, but there are cases where this may be more desirable. For instance, if you are using the composition root pattern, require may be executed on startup, anyway.
 
 ```JavaScript
 scope.register({
