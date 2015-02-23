@@ -6,7 +6,7 @@ npm install hilary
 
 You can also add it to your package dependencies, and then run ``npm install``:
 
-```JavaScipt
+```JavaScript
 "dependencies": {
     "hilary": "2.0.x"
 }
@@ -14,7 +14,7 @@ You can also add it to your package dependencies, and then run ``npm install``:
 
 Once you install Hilary, you can require the constructor and create new scopes. The following example represents several options, of which you would normally pick one:
 
-```JavaScipt
+```JavaScript
 var Hilary = require('hilary'),
     async = require('async'),
 
