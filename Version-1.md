@@ -1,5 +1,5 @@
 2. [Installing Hilary in Node.js](https://github.com/Acatar/hilaryjs/wiki/v1-Installing-Hilary-in-Node.js)
-3. [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/Referencing-Hilary-in-the-Browser)
+3. [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/v1-Referencing-Hilary-in-the-Browser)
 4. [Creating Containers (scopes) and Child Containers](https://github.com/Acatar/hilaryjs/wiki/Creating-Containers-(scopes)-and-Child-Containers)
 5. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules)
     * [Auto-Registration in Node.js](https://github.com/Acatar/hilaryjs/wiki/Registring-Modules-::-Auto-Registration-in-Node.js)
