@@ -90,3 +90,22 @@ scope.register({
 });
 
 scope.resolve('myHilaryModule').go();
+
+### Registering Node modules
+In your composition root, you might register node modules. When doing so, the best practice is to register a factory that returns the result of the require function, instead of just registering the modules themselves. This approach reduces memory overhead in Hilary, and allows node to behave as it normally would when using the service-location anti-pattern (i.e. node will to do it's own caching and GC, as normal)
+
+```JavaScript
+scope.register({
+    name: 'logger',
+    factory: function () {
+        return require('morgan');
+    }
+});
+
+scope.register({
+    name: 'cookieParser',
+    factory: function () {
+        return require('cookie-parser');
+    }
+});
+```
