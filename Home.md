@@ -48,7 +48,7 @@ start();
 ```
 
 ```JavaScript
-// server.js
+// www.js
 module.exports.name = 'server';
 module.exports.dependencies = ['http'];
 module.exports.factory = function (http) {
