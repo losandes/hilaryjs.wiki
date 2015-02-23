@@ -12,9 +12,14 @@ You can also add it to your package dependencies, and then run ``npm install``:
 }
 ```
 
-Once you install Hilary, you can require the constructor and create new scopes:
+Once you install Hilary, you can require the constructor and create new scopes. The following example represents several options, of which you would normally pick one:
 
 ```
 var Hilary = require('hilary'),
-    scope = new Hilary();
+    async = require('async'),
+    scope = new Hilary(),
+    amdScope = new Hilary().useAMD(),
+    asyncScope = newHilary().useAsync(async),
+    multiScope = new Hilary().useAMD().useAsync(async);
 ```
+
