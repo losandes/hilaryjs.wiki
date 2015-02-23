@@ -1,6 +1,7 @@
 ##Getting Started
 
 1. [Introduction](https://github.com/Acatar/hilaryjs/wiki)
+2. [Installing Hilary in Node.js](https://github.com/Acatar/hilaryjs/wiki/Installing-Hilary-in-Node.js)
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
 
