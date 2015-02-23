@@ -8,6 +8,7 @@
     * [Using AMD define](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Using-AMD-define)
 5. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
     * [Auto Resolving](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Auto-Resolving-in-Node.js)
+    * [Using AMD require](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Using-AMD-require)
 6. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
