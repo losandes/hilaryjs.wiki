@@ -7,6 +7,7 @@
 5. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules)
     * [Auto Registration](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Auto-Registration-in-Node.js)
     * [Using AMD define](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Using-AMD-define)
+    * [Async](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Async)
 6. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
     * [Auto Resolving](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Auto-Resolving-in-Node.js)
     * [Using AMD require](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Using-AMD-require)
