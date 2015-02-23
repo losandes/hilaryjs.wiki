@@ -4,6 +4,7 @@
 2. [Installing Hilary in Node.js](https://github.com/Acatar/hilaryjs/wiki/Installing-Hilary-in-Node.js)
 3. [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/Referencing-Hilary-in-the-Browser)
 4. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules)
+5. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
 
