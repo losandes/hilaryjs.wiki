@@ -6,6 +6,7 @@
 4. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules)
     * [Auto Registration](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Auto-Registration-in-Node.js)
 5. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
+    * [Auto Resolving](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Auto-Resolving-in-Node.js)
 6. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
