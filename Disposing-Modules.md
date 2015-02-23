@@ -15,17 +15,17 @@ There are async versions of dispose, too:
 
 ```JavaScript
 // dispose a single module
-scope.dispose('myModule', function (err, result) {
+scope.disposeAsync('myModule', function (err, result) {
     // result should be true
 });
 
 // dispose multiple modules
-scope.dispose(['myModule', 'myOtherModule'], function (err, result) {
+scope.disposeAsync(['myModule', 'myOtherModule'], function (err, result) {
     // result should be true
 });
 
 // dispose all modules on the container
-scope.dispose(function (err, result) {
+scope.disposeAsync(function (err, result) {
     // result should be true
 });
 ```
