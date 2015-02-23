@@ -96,17 +96,23 @@ scope.resolve('myHilaryModule').go();
 When registering node modules, it is a best practice is to register a factory that returns the result of the require function, instead of just registering the modules themselves. This approach reduces memory overhead in Hilary, and allows node to behave as it normally would when using the service-location anti-pattern (i.e. node will to do it's own caching and GC, as normal)
 
 ```JavaScript
+var logger = require('morgan');
+
+scope.register({
+    name: 'logger',
+    factory: function () {
+        return logger;
+    }
+});
+```
+
+Some developers say not to do it the way I'll demonstrate next, because lazy loading your modules can block the thread and cause other issues, but there are cases where this may be more desirable:
+
+```JavaScript
 scope.register({
     name: 'logger',
     factory: function () {
         return require('morgan');
-    }
-});
-
-scope.register({
-    name: 'cookieParser',
-    factory: function () {
-        return require('cookie-parser');
     }
 });
 ```
