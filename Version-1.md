@@ -5,7 +5,7 @@
     * [Auto-Registration in Node.js](https://github.com/Acatar/hilaryjs/wiki/v1-Registring-Modules-::-Auto-Registration-in-Node.js)
     * [Using AMD define](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Using-AMD-define)
     * [With Less Magic](https://github.com/Acatar/hilaryjs/wiki/v1-Registering-Modules-::-Less-Magic)
-6. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
+6. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/v1-Resolving-Modules)
     * [Using AMD require](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Using-AMD-require)
     * [With Less Magic](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Less-Magic)
 7. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
