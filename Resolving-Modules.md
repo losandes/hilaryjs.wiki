@@ -72,3 +72,47 @@ childScope.register({
 
 childScope.resolve('myChildScopeModule').go();
 ```
+
+### Graceful Degrade to Node.js require and window Globals
+When resolving modules, if Hilary does not find the module, it will attempt to resolve the module via Node's require function or the browser's window object. This allows you to use Dependency Injection without registering components.
+
+For instance, in Node, you could require http, without registering it:
+
+```JavaScript
+scope.register({
+    name: 'server',
+    dependencies: ['http'],
+    factory: function (http) {
+        "use strict";
+    
+        http.createServer(function (req, res) {
+            res.writeHead(200, {'Content-Type': 'text/plain'});
+            res.end('Hello World\n');
+        }).listen(1337, '127.0.0.1');
+
+        console.log('Server running at http://127.0.0.1:1337/');
+    
+        return http;
+    }
+});
+
+...
+
+scope.resolve('server');
+```
+
+In the browser, you can list globals, like ``jQuery`` without having to register them:
+
+```JavaScript
+scope.register({
+    name: 'viewModel',
+    dependencies: 'jQuery',
+    factory: function ($) {
+        $('#main').text('hello world!');
+    }
+});
+
+...
+
+scope.resolve('viewModel');
+```
