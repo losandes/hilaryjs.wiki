@@ -1,7 +1,6 @@
 Welcome to Hilary! Hilary is an easy to use JavaScript IoC container written for Node.js and the browser.  Hilary's aim is to deliver low-ceremony dependency injection, to aid in decoupling JavaScript modules and testing.  It's named after Hilary Page, who designed building blocks that later became known as Legos.
 
-Creating your First Node App with Hilary
-========
+###Creating your First Node App with Hilary
 Install Hilary:
 
 ```
@@ -65,8 +64,7 @@ module.exports.factory = function (http) {
 };
 ```
 
-Creating your First Browser App with Hilary
-========
+###Creating your First Browser App with Hilary
 
 Add a script reference to Hilary before you load your modules:
 
