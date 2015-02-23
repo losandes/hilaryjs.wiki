@@ -18,7 +18,7 @@ var scope = new Hilary(),
 
 > Example uses of nested scoping include: tenant specific configurations, different scope lifetimes (i.e application lifetime and request lifetime), service-oriented scopes, and more.
 
-### To take advantage of extensions, such as AMD and Async, you can use the ``useAMD`` and ``useAsync`` functions:
+### To take advantage of extensions, such as AMD and Async, you can use the ``useAMD`` and ``useAsync`` functions (see Installing Hilary in Node.js and Referencing Hilary in the Browser for more info):
 
 ```JavaScript
 var amdScope = new Hilary().useAMD();
