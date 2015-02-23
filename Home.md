@@ -11,7 +11,7 @@ npm install hilary
 In your startup file, require Hilary, create a new scope, and compose your app.
 
 ```JavaScript
-// app.js
+// startup.js
 var Hilary = require('hilary'),
     container = new Hilary(),
     compose,
@@ -19,14 +19,27 @@ var Hilary = require('hilary'),
 
 compose = function (container) {
     "use strict";
-    
-    container.register({ name: 'http', factory: require('http') });
-    container.autoRegister(require('./server.js'));
+
+    container.register({
+        name: 'http',
+        factory: function () {
+            var isWin = /^win/.test(process.platform);
+            
+            if (isWin) {
+                // take advantage of the httpsys performance enhancements
+                return require('httpsys');
+            } else {
+                // otherwise, stick with the standard http module
+                return require('http');
+            }
+        }
+    });
+    container.register(require('./www.js'));
 };
 
 start = function () {
     "use strict";
-    
+
     compose(container);
     container.resolve('server');
 };
