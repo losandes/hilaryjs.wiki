@@ -9,10 +9,3 @@
     * [Using AMD require](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Using-AMD-require)
     * [With Less Magic](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Less-Magic)
 7. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/v1-Disposing-Modules)
-8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
-9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
-
-## Version 1 Extensions
-* [Extending Hilary](https://github.com/Acatar/hilaryjs/wiki/Extending-Hilary)
-* [AMD](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-AMD)
-* [jQuery Event Emitter](https://github.com/Acatar/hilaryjs/wiki/Extensions-::-jQuery-Event-Emitter)
