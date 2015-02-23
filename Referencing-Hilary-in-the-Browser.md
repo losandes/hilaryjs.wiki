@@ -23,7 +23,7 @@ var scope = new Hilary().useAMD();
 > Note that hilary AMD excludes module loading. We might add a loader extension for that in the future - let us know if that's important to you via Github issues.
 
 ### The async extension
-While Hilary's async features are meant for the server, they can also be used in the browser. You must include ``async.js`` to take advantage of Hilary async features:
+While Hilary's async features are meant for the server, they can also be used in the browser. You must include [async.js](https://github.com/caolan/async) to take advantage of Hilary async features:
 
 ```HTML
 <script src="async.js"></script>
