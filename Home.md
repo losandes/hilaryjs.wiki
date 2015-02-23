@@ -1,7 +1,5 @@
 Welcome to Hilary! Hilary is an easy to use JavaScript IoC container written for Node.js and the browser.  Hilary's aim is to deliver low-ceremony dependency injection, to aid in decoupling JavaScript modules and testing.  It's named after Hilary Page, who designed building blocks that later became known as Legos.
 
-This guide provides detailed examples to get you started using Hilary. Below is just a quick-start.
-
 Creating your First Node App with Hilary
 ========
 Install Hilary:
@@ -22,7 +20,7 @@ var Hilary = require('hilary'),
 compose = function (container) {
     "use strict";
     
-    container.register('http', require('http'));
+    container.register({ name: 'http', factory: require('http') });
     container.autoRegister(require('./server.js'));
 };
 
@@ -76,27 +74,34 @@ Then define your scope, then your modules and finally compose your app:
 
 ```JavaScript
 // myModule.js
-spa.register('myRouteEngine', ['myFactory'], function (myFactory) {
-    "use strict";
-    
-    // [CODE]
+spa.register({
+    name: 'myRouteEngine',
+    dependencies: ['myFactory'],
+    factory: function (myFactory) {
+        "use strict";
+
+        // [CODE]
+    }
 });
 ```
 
 ```JavaScript
 // bootstrapper.js
-spa.resolve(function (resolve, exports, window) {
+(function (spa) {
     "use strict";
     
     var compose,
         start;
     
-    compose = function (container) {
-        container.register('myFactory', function () {
-            "use strict";
-            
-            // [CODE]
-        });        
+    compose = function (scope) {
+        scope.register({
+            name: 'myFactory',
+            factory: function () {
+                "use strict";
+
+                // [CODE]
+            }
+        });
     };
     
     start = function () {
@@ -105,5 +110,5 @@ spa.resolve(function (resolve, exports, window) {
     };
     
     start();
-});
+}(spa));
 ```
