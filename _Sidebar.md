@@ -5,6 +5,7 @@
 3. [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/Referencing-Hilary-in-the-Browser)
 4. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules)
     * [Auto Registration](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Auto-Registration-in-Node.js)
+    * [Using AMD define](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Using-AMD-define)
 5. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
     * [Auto Resolving](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules-::-Auto-Resolving-in-Node.js)
 6. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
