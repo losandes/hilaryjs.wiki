@@ -23,7 +23,7 @@ var Hilary = require('hilary'),
     // a Hilary instance with the AMD extension
     amdScope = new Hilary().useAMD(),
     // a Hilary instance with the Async extension
-    asyncScope = newHilary().useAsync(async),
+    asyncScope = new Hilary().useAsync(async),
     // a Hilary instance with the AMD and Async extensions
     multiScope = new Hilary().useAMD().useAsync(async);
 ```
