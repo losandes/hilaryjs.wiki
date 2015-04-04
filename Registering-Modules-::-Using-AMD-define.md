@@ -8,8 +8,8 @@ define('myModule', function() {
     };
 });
 
-// unless the function accepts an argument without declaring dependencies
-define('myFactory', function(arg) {
+// unless the function accepts an argument and declares empty dependencies
+define('myFactory', [], function(arg) {
     console.log(arg);
 });
 
