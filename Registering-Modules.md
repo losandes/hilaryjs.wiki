@@ -2,8 +2,8 @@
 There are several combinations of registering modules that result in different behaviors.
 
 ```JavaScript
-// When a parameterless function is resolved, it will be executed and the result 
-// will be passed to the function that requires it.
+// When a parameterless function is resolved, it will be executed and the 
+// result will be passed to the function that requires it.
 scope.register({
     name: 'myModule',
     factory: function () {
@@ -13,8 +13,9 @@ scope.register({
 ```
 
 ```JavaScript
-// When a function with parameters is resolved, Hilary will attempt to resolve the 
-// dependencies by name and pass those dependencies in as arguments.
+// When a function with parameters is resolved, Hilary will attempt to 
+// resolve the dependencies by name and pass those dependencies in 
+// as arguments.
 scope.register({
     name: 'myModule',
     factory: function (dependency1, dependency2) {
@@ -24,9 +25,10 @@ scope.register({
 ```
 
 ```JavaScript
-// When a function with parameters is resolved, and dependencies are declared, Hilary will 
-// attempt to resolve the dependencies listed in that array, by name, and pass those 
-// dependencies in as arguments, in the order in which they exist in the dependecnies array
+// When a function with parameters is resolved, and dependencies are 
+// declared, Hilary will attempt to resolve the dependencies listed 
+// in that array, by name, and pass those dependencies in as arguments, 
+// in the order in which they exist in the dependencies array
 scope.register({
     name: 'myModule',
     dependencies: ['dependency1', 'dependency2'],
@@ -37,8 +39,9 @@ scope.register({
 ```
 
 ```JavaScript
-// When a function with parameters is resolved, and dependencies are declared as 
-// an empty array, Hilary will simply return the factory without executing it.
+// When a function with parameters is resolved, and dependencies are 
+// declared as an empty array, Hilary will simply return the factory 
+// without executing it.
 scope.register({
     name: 'myModule',
     dependencies: [],
