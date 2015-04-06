@@ -5,7 +5,7 @@ Hilary does not depend on other libraries, unless you enable the Async option. A
 ```
 
 ```JavaScript
-var scope = new Hilary();
+Hilary.scope('myScope');
 ```
 
 ### The AMD extension
@@ -17,7 +17,7 @@ Hilary's ``register`` and ``resolve`` functions accept proprietary arguments. If
 ```
 
 ```JavaScript
-var scope = new Hilary().useAMD();
+Hilary.scope('myScope').useAMD();
 ```
 
 > Note that hilary AMD excludes module loading. We might add a loader extension for that in the future - let us know if that's important to you via Github issues.
@@ -31,7 +31,7 @@ While Hilary's async features are meant for the server, they can also be used in
 ```
 
 ```JavaScript
-var scope = new Hilary().useAsync(async);
+Hilary.scope('myScope').useAsync(async);
 ```
 
 ### Multiple extensions:
@@ -44,5 +44,5 @@ The extensions are chainable:
 ```
 
 ```JavaScript
-var scope = new Hilary().useAMD().useAsync(async);
+Hilary.scope('myScope').useAMD().useAsync(async);
 ```
