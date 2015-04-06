@@ -2,7 +2,6 @@ Hilary supports auto-registration of Node.js modules. To use this feature, your 
 
 ```JavaScript
 module.exports.name = 'myModule';
-module.exports.dependencies = ['myOtherModule'];
 module.exports.factory = function (myOtherModule) {
     // module code here
 };
