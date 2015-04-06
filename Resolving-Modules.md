@@ -106,7 +106,7 @@ In the browser, you can list globals, like ``jQuery`` without having to register
 ```JavaScript
 scope.register({
     name: 'viewModel',
-    dependencies: 'jQuery',
+    dependencies: ['jQuery'],
     factory: function ($) {
         $('#main').text('hello world!');
     }
