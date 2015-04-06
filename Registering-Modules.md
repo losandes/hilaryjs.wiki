@@ -1,5 +1,7 @@
 ###tl&dr
-There are several combinations of registering modules that result in different behaviors.
+There are several combinations of registering modules that result in different behaviors. 
+
+> Note that Hilary will attempt to resolve dependencies that are not registered by using Node.js' ``require`` or looking for globals on ``window``, as appropriate.
 
 ```JavaScript
 // When a parameterless function is resolved, it will be executed and the 
