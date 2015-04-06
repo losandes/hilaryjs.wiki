@@ -2,7 +2,7 @@ Hilary is an easy to use JavaScript Inversion of Control (IoC) container written
 
 You can find documentation and examples on our [wiki](https://github.com/Acatar/hilaryjs/wiki). Below is just a quick-start.
 
-> If the use of ``compose`` and ``start`` in examples that follow looks foreign to you, consider reading about the [composition root pattern](http://blog.ploeh.dk/2011/07/28/CompositionRoot/)
+> If the use of ``compose`` and ``start`` in examples that follow looks foreign to you, consider reading about the [composition root pattern](http://blog.ploeh.dk/2011/07/28/CompositionRoot/).
 
 ###Creating your First Node App with Hilary
 Install Hilary:
