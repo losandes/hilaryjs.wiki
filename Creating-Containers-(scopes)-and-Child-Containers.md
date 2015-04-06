@@ -2,11 +2,13 @@
 We create containers (scopes) to compartmentalize our modules. it is normal to have a single container for an app, but you can also create as many containers as needed. Creating a container is simple:
 
 ```JavaScript
+// create named scopes
 Hilary.scope('scope1');
 Hilary.scope('scope2');
 
 // OR
 
+// create anonymous scopes
 var scope1 = new Hilary(),
     scope2 = new Hilary();
 ```
