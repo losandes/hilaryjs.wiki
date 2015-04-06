@@ -6,7 +6,7 @@ There are several combinations of registering modules that result in different b
 ```JavaScript
 // When a parameterless function is resolved, it will be executed and the 
 // result will be passed to the function that requires it.
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myModule',
     factory: function () {
         return 'I am initialized';
@@ -18,7 +18,7 @@ scope.register({
 // When a function with parameters is resolved, Hilary will attempt to 
 // resolve the dependencies by name and pass those dependencies in 
 // as arguments.
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myModule',
     factory: function (dependency1, dependency2) {
         return 'I am initialized, and I can do something with '
@@ -33,7 +33,7 @@ scope.register({
 // in that array, and pass those dependencies in as arguments, 
 // in the order in which they exist in the dependencies array.
 // This behavior is very similar to AMD.
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myModule',
     dependencies: ['dependency1', 'dependency2'],
     factory: function (d1, d2) {
@@ -46,7 +46,7 @@ scope.register({
 // When a function with parameters is resolved, and dependencies are 
 // declared as an empty array, Hilary will simply return the factory 
 // without executing it.
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myModule',
     dependencies: [],
     factory: function (arg1, arg2) {
@@ -61,7 +61,7 @@ scope.register({
 Registered modules require a name and a factory, at a minimum. They may also have dependencies. This first example has no dependencies and will be executed upon being resolved.
 
 ```JavaScript
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myModule',
     factory: function () {
         return 'do something!';
@@ -72,7 +72,7 @@ scope.register({
 The next example is much like the first, but the factory accepts an argument but declares an empty dependency array. Hilary will return the function as-is, since there is no information to help satisfy the arguments. This is useful for creating factories and registering functions directly. Alternatively, you can omit the dependencies property and define a parameterless function that returns the function that accepts the expectation argument.
 
 ```JavaScript
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myFactory',
     dependencies: [],
     factory: function(expectation) {
@@ -84,7 +84,7 @@ scope.register({
 The factory doesn't have to be a function. If you register an object literal, Hilary will wrap the literal in a function, to be executed when resolved:
 
 ```JavaScript
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myOtherModule',
     factory: {
         message: 'say something!'
@@ -95,7 +95,7 @@ scope.register({
 This example registers a module that declares its dependencies. When the module is resolved, Hilary will resolve the dependencies, cascade through the dependency graph, and pass the resolved dependencies into the factory as arguments.
 
 ```JavaScript
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myHilaryModule',
     // You don't have to declare the dependencies if the names of your arguments match registered modules
     // dependencies: ['myModule', 'myFactory', 'myOtherModule'],
@@ -114,16 +114,14 @@ scope.register({
 Now - to put it all together:
 
 ```JavaScript
-var scope = new Hilary();
-
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myModule',
     factory: function () {
         return 'do something!';
     }
 });
 
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myFactory',
     dependencies: [],
     factory: function(expectation) {
@@ -131,14 +129,14 @@ scope.register({
     }
 });
 
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myOtherModule',
     factory: {
         message: 'say something!'
     }
 });
 
-scope.register({
+Hilary.scope('myScope').register({
     name: 'myHilaryModule',
     factory: function (myModule, myFactory, myOtherModule) {
         return {
@@ -151,7 +149,7 @@ scope.register({
     }
 });
 
-scope.resolve('myHilaryModule').go();
+Hilary.scope('myScope').resolve('myHilaryModule').go();
 ```
 
 ### Registering Node modules
