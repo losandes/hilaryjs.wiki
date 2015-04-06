@@ -114,42 +114,47 @@ Hilary.scope('myScope').register({
 Now - to put it all together:
 
 ```JavaScript
-Hilary.scope('myScope').register({
-    name: 'myModule',
-    factory: function () {
-        return 'do something!';
-    }
-});
+(function (scope) {
+    "use strict";
+    
+    scope.register({
+        name: 'myModule',
+        factory: function () {
+            return 'do something!';
+        }
+    });
 
-Hilary.scope('myScope').register({
-    name: 'myFactory',
-    dependencies: [],
-    factory: function(expectation) {
-        return expectation;
-    }
-});
+    scope.register({
+        name: 'myFactory',
+        dependencies: [],
+        factory: function(expectation) {
+            return expectation;
+        }
+    });
 
-Hilary.scope('myScope').register({
-    name: 'myOtherModule',
-    factory: {
-        message: 'say something!'
-    }
-});
+    scope.register({
+        name: 'myOtherModule',
+        factory: {
+            message: 'say something!'
+        }
+    });
 
-Hilary.scope('myScope').register({
-    name: 'myHilaryModule',
-    factory: function (myModule, myFactory, myOtherModule) {
-        return {
-            go: function () {
-                console.log(myModule);                       // prints 'do something!'
-                console.log(myFactory('expect something!')); // prints 'expect something!'
-                console.log(myOtherModule.message);          // prints 'say something!'
-            }
-        };
-    }
-});
+    scope.register({
+        name: 'myHilaryModule',
+        factory: function (myModule, myFactory, myOtherModule) {
+            return {
+                go: function () {
+                    console.log(myModule);                       // prints 'do something!'
+                    console.log(myFactory('expect something!')); // prints 'expect something!'
+                    console.log(myOtherModule.message);          // prints 'say something!'
+                }
+            };
+        }
+    });
 
-Hilary.scope('myScope').resolve('myHilaryModule').go();
+    scope.resolve('myHilaryModule').go();
+
+}(Hilary.scope('myScope')));
 ```
 
 ### Registering Node modules
