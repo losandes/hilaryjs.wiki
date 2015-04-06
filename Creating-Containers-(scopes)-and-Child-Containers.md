@@ -2,6 +2,11 @@
 We create containers (scopes) to compartmentalize our modules. it is normal to have a single container for an app, but you can also create as many containers as needed. Creating a container is simple:
 
 ```JavaScript
+Hilary.scope('scope1');
+Hilary.scope('scope2');
+
+// OR
+
 var scope1 = new Hilary(),
     scope2 = new Hilary();
 ```
@@ -12,8 +17,9 @@ var scope1 = new Hilary(),
 Containers may also have child containers, for nested scoping.
 
 ```JavaScript
-var scope = new Hilary(),
-    child = scope.createChildContainer();
+Hilary.scope('myScope');
+
+var child = Hilary.scope('myScope').createChildContainer();
 ```
 
 > Example uses of nested scoping include: tenant specific configurations, different scope lifetimes (i.e application lifetime and request lifetime), service-oriented scopes, and more.
@@ -22,6 +28,7 @@ var scope = new Hilary(),
 To take advantage of extensions, such as AMD and Async, you can use the ``useAMD`` and ``useAsync`` functions (see Installing Hilary in Node.js and Referencing Hilary in the Browser for more info):
 
 ```JavaScript
-var amdScope = new Hilary().useAMD();
-var asyncScope = new Hilary().useAsync(async);
+Hilary.scope('myAMDScope').useAMD();
+Hilary.scope('myAsyncScope').useAsync(async);
+Hilary.scope('myAMDAndAsyncScope').useAMD().useAsync(async);
 ```
