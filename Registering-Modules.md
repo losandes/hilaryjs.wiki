@@ -51,7 +51,7 @@ scope.register({
     dependencies: [],
     factory: function (arg1, arg2) {
         return 'I wasn\'t initialized until I was manually executed '
-               + 'my a factory that depended on me. Hopefully they '
+               + 'by a factory that depended on me. Hopefully they '
                + 'gave me values for arg1 and arg2.';
     }
 });
