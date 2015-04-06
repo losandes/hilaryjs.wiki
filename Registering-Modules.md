@@ -29,7 +29,7 @@ scope.register({
 ```JavaScript
 // When a function with parameters is resolved, and dependencies are 
 // declared, Hilary will attempt to resolve the dependencies listed 
-// in that array, by name, and pass those dependencies in as arguments, 
+// in that array, and pass those dependencies in as arguments, 
 // in the order in which they exist in the dependencies array
 scope.register({
     name: 'myModule',
