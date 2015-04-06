@@ -2,8 +2,8 @@
 There are several combinations of registering modules that result in different behaviors.
 
 ```JavaScript
-// When a parameterless function is resolved, it will be executed and the result will be 
-// passed to the function that requires it.
+// When a parameterless function is resolved, it will be executed and the result 
+// will be passed to the function that requires it.
 scope.register({
     name: 'myModule',
     factory: function () {
