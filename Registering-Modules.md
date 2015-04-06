@@ -1,3 +1,61 @@
+###tl&dr
+There are several combinations of registering modules that result in different behaviors.
+
+```
+// When a parameterless function is resolved,
+// it will be executed and the result will be 
+// passed to the function that requires it.
+scope.register({
+    name: 'myModule',
+    factory: function () {
+        return 'I am initialized';
+    }
+});
+```
+
+```
+// When a function with parameters is resolved,
+// Hilary will attempt to resolve the dependencies
+// by name and pass those dependencies in as arguments.
+scope.register({
+    name: 'myModule',
+    factory: function (dependency1, dependency2) {
+        return 'I am initialized, and I can do something with dependency1 and dependency2';
+    }
+});
+```
+
+```
+// When a function with parameters is resolved,
+// and dependencies are declared, Hilary will 
+// attempt to resolve the dependencies listed in 
+// that array, by name, and pass those dependencies 
+// in as arguments, in the order in which they exist 
+// in the dependecnies array
+scope.register({
+    name: 'myModule',
+    dependencies: ['dependency1', 'dependency2'],
+    factory: function (d1, d2) {
+        return 'I am initialized, and I can do something with d1 and d2';
+    }
+});
+```
+
+```
+// When a function with parameters is resolved,
+// and dependencies are declared as an empty array, 
+// Hilary will simply return the factory without
+// executing it.
+scope.register({
+    name: 'myModule',
+    dependencies: [],
+    factory: function (arg1, arg2) {
+        return 'I wasn't initialized until I was manually executed my a factory that depended on me. Hopefully they gave me values for arg1 and arg2.';
+    }
+});
+```
+
+###The Long Version
 Registered modules require a name and a factory, at a minimum. They may also have dependencies. This first example has no dependencies and will be executed upon being resolved.
 
 ```JavaScript
