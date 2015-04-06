@@ -30,7 +30,8 @@ scope.register({
 // When a function with parameters is resolved, and dependencies are 
 // declared, Hilary will attempt to resolve the dependencies listed 
 // in that array, and pass those dependencies in as arguments, 
-// in the order in which they exist in the dependencies array
+// in the order in which they exist in the dependencies array.
+// This behavior is very similar to AMD.
 scope.register({
     name: 'myModule',
     dependencies: ['dependency1', 'dependency2'],
