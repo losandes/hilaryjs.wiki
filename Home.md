@@ -1,4 +1,4 @@
-Hilary is an easy to use JavaScript IoC container written for Node.js and the browser.  Hilary's aim is to deliver low-ceremony dependency injection (DI), to aid in decoupling JavaScript modules and testing.  It's named after Hilary Page, who designed building blocks that later became known as Legos.
+Hilary is an easy to use JavaScript Inversion of Control (IoC) container written for Node.js and the browser.  Hilary's aim is to deliver low-ceremony dependency injection (DI), to aid in decoupling JavaScript modules and testing.  It's named after Hilary Page, who designed building blocks that later became known as Legos.
 
 You can find documentation and examples on our [wiki](https://github.com/Acatar/hilaryjs/wiki). Below is just a quick-start.
 
@@ -17,40 +17,56 @@ In your startup file, require Hilary, create a new scope, and compose your app.
 // startup.js
 "use strict";
 
-var Hilary = require('hilary'),
-    scope = Hilary.scope('app'),
-    compose;
+var compose,
+    start;
 
-compose = function () {
+// Compose the dependency graph
+// and register things like singletons
+compose = function (scope) {
+    var isWin = /^win/.test(process.platform),
+        httpSingleton;
+            
+    if (isWin) {
+        // take advantage of the httpsys performance enhancements
+        httpSingleton =  require('httpsys').http();
+    } else {
+        // otherwise, stick with the standard http module
+        httpSingleton = require('http');
+    }
+    
+    // register the http singleton
     scope.register({
         name: 'http',
         factory: function () {
-            var isWin = /^win/.test(process.platform);
-            
-            if (isWin) {
-                // take advantage of the httpsys performance enhancements
-                return require('httpsys').http();
-            } else {
-                // otherwise, stick with the standard http module
-                return require('http');
-            }
+            return httpSingleton;        
         }
     });
+    
+    // register the exports from www.js
     scope.register(require('./www.js'));
 };
 
-// start
-(function () {
-    compose();
+start = function () {
+    // create a scope for our application lifetime
+    var Hilary = require('hilary'),
+        scope = Hilary.scope('app');
+    
+    // compose the application lifetime
+    compose(scope);
+    
+    // Usually, resolving module(s) will result in 
+    // your application starting up
     scope.resolve('server');
-}());
+};
+
+// Start the app
+start();
 
 ```
 
 ```JavaScript
 // www.js
 module.exports.name = 'server';
-module.exports.dependencies = ['http'];
 module.exports.factory = function (http) {
     "use strict";
     
@@ -83,12 +99,14 @@ Then register modules on a named scope, and finally compose your app:
 ```JavaScript
 // myRouteEngine.js
 Hilary.scope('spa').register({
+    // other modules can depend on this one by name
     name: 'myRouteEngine',
-    dependencies: ['myFactory'],
-    factory: function (myFactory) {
+    // Hilary will try to resolve "someSingleton" by 
+    // looking for registrations by that name
+    factory: function (someSingleton) {
         "use strict";
 
-        // [CODE]
+        console.log(someSingleton);
     }
 });
 ```
@@ -100,20 +118,32 @@ Hilary.scope('spa').register({
     
     var compose;
     
+    // Compose the dependency graph
+    // and register things like singletons
     compose = function () {
+        var singleton = 'hello world!';
+        
         spa.register({
-            name: 'myFactory',
+            // other modules can depend on this one by name
+            name: 'someSingleton',
+            // Parameterless factories are executed when being 
+            // resolved. The result of this function will be passed 
+            // to any factories that depend on "someSingleton".
             factory: function () {
                 "use strict";
 
-                // [CODE]
+                return singleton;
             }
         });
     };
     
     // start
     (function () {
+        // Compose the application
         compose();
+        
+        // Usually, resolving module(s) will result in 
+        // your application starting up
         spa.resolve('myRouteEngine');
     }());
     
