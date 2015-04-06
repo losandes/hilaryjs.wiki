@@ -21,7 +21,8 @@ scope.register({
 scope.register({
     name: 'myModule',
     factory: function (dependency1, dependency2) {
-        return 'I am initialized, and I can do something with dependency1 and dependency2';
+        return 'I am initialized, and I can do something with '
+               + 'dependency1 and dependency2';
     }
 });
 ```
@@ -49,7 +50,9 @@ scope.register({
     name: 'myModule',
     dependencies: [],
     factory: function (arg1, arg2) {
-        return 'I wasn't initialized until I was manually executed my a factory that depended on me. Hopefully they gave me values for arg1 and arg2.';
+        return 'I wasn\'t initialized until I was manually executed '
+               + 'my a factory that depended on me. Hopefully they '
+               + 'gave me values for arg1 and arg2.';
     }
 });
 ```
