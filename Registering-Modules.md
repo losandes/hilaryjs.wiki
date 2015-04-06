@@ -1,9 +1,8 @@
 ###tl&dr
 There are several combinations of registering modules that result in different behaviors.
 
-```
-// When a parameterless function is resolved,
-// it will be executed and the result will be 
+```JavaScript
+// When a parameterless function is resolved, it will be executed and the result will be 
 // passed to the function that requires it.
 scope.register({
     name: 'myModule',
@@ -13,10 +12,9 @@ scope.register({
 });
 ```
 
-```
-// When a function with parameters is resolved,
-// Hilary will attempt to resolve the dependencies
-// by name and pass those dependencies in as arguments.
+```JavaScript
+// When a function with parameters is resolved, Hilary will attempt to resolve the 
+// dependencies by name and pass those dependencies in as arguments.
 scope.register({
     name: 'myModule',
     factory: function (dependency1, dependency2) {
@@ -25,13 +23,10 @@ scope.register({
 });
 ```
 
-```
-// When a function with parameters is resolved,
-// and dependencies are declared, Hilary will 
-// attempt to resolve the dependencies listed in 
-// that array, by name, and pass those dependencies 
-// in as arguments, in the order in which they exist 
-// in the dependecnies array
+```JavaScript
+// When a function with parameters is resolved, and dependencies are declared, Hilary will 
+// attempt to resolve the dependencies listed in that array, by name, and pass those 
+// dependencies in as arguments, in the order in which they exist in the dependecnies array
 scope.register({
     name: 'myModule',
     dependencies: ['dependency1', 'dependency2'],
@@ -41,11 +36,9 @@ scope.register({
 });
 ```
 
-```
-// When a function with parameters is resolved,
-// and dependencies are declared as an empty array, 
-// Hilary will simply return the factory without
-// executing it.
+```JavaScript
+// When a function with parameters is resolved, and dependencies are declared as 
+// an empty array, Hilary will simply return the factory without executing it.
 scope.register({
     name: 'myModule',
     dependencies: [],
