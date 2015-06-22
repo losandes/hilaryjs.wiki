@@ -22,17 +22,15 @@ Containers may also have child containers, for nested scoping.
 Hilary.scope('myScope');
 
 var child = Hilary.scope('myScope').createChildContainer();
-```
 
-> Example uses of nested scoping include: tenant specific configurations, different scope lifetimes (i.e application lifetime and request lifetime), service-oriented scopes, and more.
-
-Like top level containers, child containers can be named:
-```JavaScript
+// Like top level containers, child containers can be named:
 Hilary.scope('myScope').createChildContainer('childScope');
 Hilary.scope('myScope').createChildContainer({ name: 'childScope2' });
 
 Hilary.scope('childScope').register(...);
 ```
+
+> Example uses of nested scoping include: tenant specific configurations, different scope lifetimes (i.e application lifetime and request lifetime), service-oriented scopes, and more.
 
 ### Creating Containers with extensions
 To take advantage of extensions, such as AMD and Async, you can use the ``useAMD`` and ``useAsync`` functions (see Installing Hilary in Node.js and Referencing Hilary in the Browser for more info):
