@@ -181,3 +181,18 @@ scope.register({
     }
 });
 ```
+
+### Registering modules that implement blueprints
+If your module returns an object that implements a blueprint, you can name the blueprint during module creation and take advantage of batch validation (see [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint) for more information)
+
+```JavaScript
+scope.register({
+    name: 'foo',
+    blueprint: 'IFoo',
+    factory: function () {
+        return {
+            name: 'hello world!'
+        };
+    }
+});
+```
