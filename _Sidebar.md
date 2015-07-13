@@ -15,6 +15,7 @@
 7. [Disposing Modules](https://github.com/Acatar/hilaryjs/wiki/Disposing-Modules)
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
+10. [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint)
 
 ## Extensions
 * [Extending Hilary](https://github.com/Acatar/hilaryjs/wiki/Extending-Hilary)
