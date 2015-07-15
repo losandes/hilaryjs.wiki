@@ -1,10 +1,10 @@
 ###tl;dr
-There are several combinations of registering modules that result in different behaviors. 
+There are several combinations of registering modules that result in different behaviors.
 
 > Note that Hilary will attempt to resolve dependencies that are not registered by using Node.js' ``require`` or looking for globals on ``window``, as appropriate.
 
 ```JavaScript
-// When a parameterless function is resolved, it will be executed and the 
+// When a parameterless function is resolved, it will be executed and the
 // result will be passed to the function that requires it.
 Hilary.scope('myScope').register({
     name: 'myModule',
@@ -15,8 +15,8 @@ Hilary.scope('myScope').register({
 ```
 
 ```JavaScript
-// When a function with parameters is resolved, Hilary will attempt to 
-// resolve the dependencies by name and pass those dependencies in 
+// When a function with parameters is resolved, Hilary will attempt to
+// resolve the dependencies by name and pass those dependencies in
 // as arguments.
 Hilary.scope('myScope').register({
     name: 'myModule',
@@ -28,9 +28,9 @@ Hilary.scope('myScope').register({
 ```
 
 ```JavaScript
-// When a function with parameters is resolved, and dependencies are 
-// declared, Hilary will attempt to resolve the dependencies listed 
-// in that array, and pass those dependencies in as arguments, 
+// When a function with parameters is resolved, and dependencies are
+// declared, Hilary will attempt to resolve the dependencies listed
+// in that array, and pass those dependencies in as arguments,
 // in the order in which they exist in the dependencies array.
 // This behavior is very similar to AMD.
 Hilary.scope('myScope').register({
@@ -43,8 +43,8 @@ Hilary.scope('myScope').register({
 ```
 
 ```JavaScript
-// When a function with parameters is resolved, and dependencies are 
-// declared as an empty array, Hilary will simply return the factory 
+// When a function with parameters is resolved, and dependencies are
+// declared as an empty array, Hilary will simply return the factory
 // without executing it.
 Hilary.scope('myScope').register({
     name: 'myModule',
@@ -183,15 +183,28 @@ scope.register({
 ```
 
 ### Registering modules that implement blueprints
-If your module returns an object that implements a blueprint, you can name the blueprint during module creation and take advantage of batch validation (see [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint) for more information)
+If your module returns an object that implements a blueprint, you can name the blueprint(s) during module creation and take advantage of batch validation (see [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint) for more information)
 
 ```JavaScript
+// register a module that implements a single blueprint
 scope.register({
     name: 'foo',
     blueprint: 'IFoo',
     factory: function () {
         return {
-            name: 'hello world!'
+            name: 'IFoo name'
+        };
+    }
+});
+
+// register a module that implements multipls blueprints
+scope.register({
+    name: 'foo2',
+    blueprint: ['IFoo', 'IBar'],
+    factory: function () {
+        return {
+            name: 'IFoo name',
+            description: 'IBar description',
         };
     }
 });
