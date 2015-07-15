@@ -185,26 +185,51 @@ scope.register({
 ### Registering modules that implement blueprints
 If your module returns an object that implements a blueprint, you can name the blueprint(s) during module creation and take advantage of batch validation (see [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint) for more information)
 
+Assume we register the following Blueprints:
+```JavaScript
+scope.register({
+    name: 'FooBlueprint',
+    dependencies: ['hilary::Blueprint'],
+    factory: function (Blueprint) {
+        return new Blueprint({
+            name: 'string'
+        });
+    }
+});
+
+scope.register({
+    name: 'BarBlueprint',
+    dependencies: ['hilary::Blueprint'],
+    factory: function (Blueprint) {
+        return new Blueprint({
+            description: 'string'
+        });
+    }
+});
+```
+
+Then, if we register the following modules that implement the above blueprints, they can be validated for signature implementation later.
+
 ```JavaScript
 // register a module that implements a single blueprint
 scope.register({
     name: 'foo',
-    blueprint: 'IFoo',
+    blueprint: 'FooBlueprint',
     factory: function () {
         return {
-            name: 'IFoo name'
+            name: 'Foo name'
         };
     }
 });
 
 // register a module that implements multipls blueprints
 scope.register({
-    name: 'foo2',
-    blueprint: ['IFoo', 'IBar'],
+    name: 'foobar',
+    blueprint: ['FooBlueprint', 'BarBlueprint'],
     factory: function () {
         return {
-            name: 'IFoo name',
-            description: 'IBar description',
+            name: 'Foo name',
+            description: 'Bar description',
         };
     }
 });
