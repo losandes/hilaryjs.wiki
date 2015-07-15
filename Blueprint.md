@@ -1,3 +1,6 @@
+Blueprint
+==========
+
 Blueprint is a tool to support control of polymorphism in JavaScript. It's kind of like an interface in a strongly typed language like C# or Java. Creating a Blueprint is simple. The following example demonstrates all of the types that are supported in Blueprint.
 
 ```JavaScript
@@ -47,6 +50,28 @@ IFoo.signatureMatches(foo, function (err, result) {
     // do something with foo
 });
 ```
+
+### Blueprint Inheritance
+Blueprints can inherit other Blueprints
+
+```JavaScript
+var IFoo,
+    IFooBar;
+
+// IFoo requires the "name" property, which must be a string
+IFoo = new Hilary.Blueprint({
+    name: 'string'
+});
+
+// IFooBar requires the "description" property, which must be a string
+IFooBar = new Hilary.Blueprint({
+    description: 'string'
+});
+
+// IFooBar now requires the "name" and "description" properties, which must be strings
+IFooBar.inherits(IFoo);
+```
+
 
 ## Custom Validation
 You can override the Blueprint validation for any property by setting the value of that property to an object literal with a validation function on it.
