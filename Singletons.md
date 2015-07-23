@@ -59,7 +59,7 @@ scope.register({
     name: 'myObject',
     factory: function () {
         return {
-            state: 'on'
+            state: '{0}: on'
         };
     }
 });
