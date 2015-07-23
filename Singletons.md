@@ -6,8 +6,8 @@ The easiest way to register a module as a singleton in Hilary is to set the ``si
 // mySingleton.js
 scope.register({
     name: 'mySingleton',
-    singleton: true,
-    dependencies: ['someDependency'],
+    singleton: true,                            // this tells hilary to only ever 
+    dependencies: ['someDependency'],           // resolve one instance of this module
     factory: function (someDependency) {
         return {
             state: someDependency.getState()
@@ -22,7 +22,7 @@ Singletons can also be registered by passing an object literal into the factory 
 // mySingleton.js
 scope.register({
     name: 'mySingleton',
-    factory: {
+    factory: {           // register an object literal
         state: 'on'
     }
 });
@@ -33,8 +33,8 @@ Modules that are registered with factories that accept arguments, but have an em
 ```JavaScript
 scope.register({
     name: 'sut',
-    dependencies: [],
-    factory: function (arg1) {
+    dependencies: [],            // set the dependencies to an empty array
+    factory: function (arg1) {   // and accept an argument in the factory
         return {
             state: arg1
         };
