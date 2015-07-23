@@ -16,7 +16,7 @@ scope.register({
 });
 ```
 
-Singletons can also be registered by passing an object literal into the factory argument. This is useful if your module has no dependencies, if you are registering things like constants, or if you want to wrap your registration in an iffe to give properties application lifecycle state.
+Singletons can also be registered by passing an object literal into the factory argument. This is useful if your module has no dependencies, if you are registering things like constants, or if you want to wrap your registration in an iffe to give properties application lifecycle state. The singleton will be created upon registration.
 
 ```JavaScript
 // mySingleton.js
@@ -28,7 +28,7 @@ scope.register({
 });
 ```
 
-Modules that are registered with factories that accept arguments, but have an empty array assigned to dependencies are also treated as singletons. This is useful if your module has no dependencies, if you are registering things like constructors, or if you want to wrap your registration in an iffe to give properties application lifecycle state.
+Modules that are registered with factories that accept arguments, but have an empty array assigned to dependencies are also treated as singletons. This is useful if your module has no dependencies, if you are registering things like constructors, or if you want to wrap your registration in an iffe to give properties application lifecycle state. The singleton will be created upon registration.
 
 ```JavaScript
 scope.register({
