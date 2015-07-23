@@ -32,7 +32,7 @@ Modules that are registered with factories that accept arguments, but have an em
 
 ```JavaScript
 scope.register({
-    name: 'sut',
+    name: 'MyCtor',
     dependencies: [],            // set the dependencies to an empty array
     factory: function (arg1) {   // and accept an argument in the factory
         return {
@@ -46,4 +46,52 @@ Maybe you're writing a node express app, and you want a single instance of expre
 
 ```JavaScript
 scope.register('app', express());
+```
+
+### Avoiding Singletons
+Singletons can cause all kinds of hard to solve problems in your code base due to the static/shared state of a singleton module. Always consider the negative paths that are possible when you register a singleton. Following are examples of how to avoid singletons, when you need to. We'll skip the one where you just don't declare ``singleton: true``.
+
+Perhaps you need to register an object literal, but the values of that object are not constant. You wouldn't want a singleton for that, and it's easy to avoid by wrapping the object in a function. The following module will return a fresh copy of the object each time it is resolved.
+
+```JavaScript
+// mySingleton.js
+scope.register({
+    name: 'myObject',
+    factory: function () {
+        return {
+            state: 'on'
+        };
+    }
+});
+```
+
+Perhaps you need to register a constructor, and your module includes private properties outside of the constructor function. The following module will return a fresh copy of the constructor each time it is resolved.
+
+```JavaScript
+scope.register({
+    name: 'MyCtor',
+    factory: function () {
+        var state = 'on',
+            setState,
+            getState;
+
+        setState = function (newState) {
+            state = newState === 'off' ? 'off' : 'on';
+        };
+
+        getState = function () {
+            return state;
+        };
+
+        return function (options) {   // return the constructor
+            options = options || {};
+            setState(options.state);
+
+            return {
+                getState: getState,
+                setState: setState
+            };
+        };
+    }
+});
 ```
