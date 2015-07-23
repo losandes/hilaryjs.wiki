@@ -6,9 +6,9 @@ The easiest way to register a module as a singleton in Hilary is to set the ``si
 // mySingleton.js
 scope.register({
     name: 'mySingleton',
-    singleton: true,                            // this tells hilary to only ever 
-    dependencies: ['someDependency'],           // resolve one instance of this module
-    factory: function (someDependency) {
+    singleton: true,                            // this tells hilary to 
+    dependencies: ['someDependency'],           // only ever resolve one
+    factory: function (someDependency) {        // instance of this module
         return {
             state: someDependency.getState()
         };
