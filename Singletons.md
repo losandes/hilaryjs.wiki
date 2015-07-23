@@ -1,6 +1,6 @@
 There are several ways to register singletons. The first example can be used exclusively, if you want to keep it simple. Below we'll illustrate several registration techniques that result in a single instance of your module being resolved per application lifecycle.
 
-The easiest way to register a module as a singleton in Hilary is to set the ``singleton`` property to true in the module definition. This approach is necessary if you are loading modules out of order, and your module has dependencies. The singleton will be created the first time this module is resolved.
+The easiest way to register a module as a singleton in Hilary is to set the ``singleton`` property to ``true`` in the module definition. This approach is necessary if you are loading modules out of order, and your module has dependencies. The singleton will be created the first time this module is resolved.
 
 ```JavaScript
 // mySingleton.js
