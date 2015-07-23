@@ -31,6 +31,7 @@ scope.register({
 Modules that are registered with factories that accept arguments, but have an empty array assigned to dependencies are also treated as singletons. This is useful if your module has no dependencies, if you are registering things like constructors, or if you want to wrap your registration in an iffe to give properties application lifecycle state. The singleton will be created upon registration.
 
 ```JavaScript
+// myCtor.js
 scope.register({
     name: 'MyCtor',
     dependencies: [],            // set the dependencies to an empty array
@@ -54,7 +55,6 @@ Singletons can cause all kinds of hard to solve problems in your code base due t
 Perhaps you need to register an object literal, but the values of that object are not constant. You wouldn't want a singleton for that, and it's easy to avoid by wrapping the object in a function. The following module will return a fresh copy of the object each time it is resolved.
 
 ```JavaScript
-// mySingleton.js
 scope.register({
     name: 'myObject',
     factory: function () {
