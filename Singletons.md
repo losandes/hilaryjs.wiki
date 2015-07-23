@@ -25,6 +25,20 @@ scope.register({
 });
 ```
 
+Modules that are registered with factories that accept arguments, but have an empty array assigned to dependencies are also treated as singletons:
+
+```JavaScript
+scope.register({
+    name: 'sut',
+    dependencies: [],
+    factory: function (arg1) {
+        return {
+            state: arg1
+        };
+    }
+});
+```
+
 Maybe you're writing a node express app, and you want a single instance of express to be used by your modules:
 
 ```JavaScript
