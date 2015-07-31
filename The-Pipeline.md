@@ -3,14 +3,14 @@ There are several before and after events that you can tie into, to extend Hilar
 You can register multiple handlers per-event. Each time you register an event, an additional handler is registered to be fired upon that event.
 
 *tl;dr*
-* ['event::name': (@params)]
-* 'hilary::before::register': (scope, moduleName, moduleDefinition)
-* 'hilary::after::register': (scope, moduleName, moduleDefinition)
-* 'hilary::before::resolve': (scope, moduleName)
-* 'hilary::after::resolve': (scope, moduleName)
-* 'hilary::before::new::child': (scope, options)
-* 'hilary::after::new::child': (scope, options, child)
-* 'hilary::error': (err)
+* [``event::name``: (@params)]
+* ``hilary::before::register``: (scope, moduleName, moduleDefinition)
+* ``hilary::after::register``: (scope, moduleName, moduleDefinition)
+* ``hilary::before::resolve``: (scope, moduleName)
+* ``hilary::after::resolve``: (scope, moduleName)
+* ``hilary::before::new::child``: (scope, options)
+* ``hilary::after::new::child``: (scope, options, child)
+* ``hilary::error``: (err)
 
 ###The before register event
 
