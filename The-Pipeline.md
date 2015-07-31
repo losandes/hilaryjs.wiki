@@ -8,7 +8,7 @@ You can register multiple handlers per-event. Each time you register an event, a
 * 'hilary::after::register': (scope, moduleName, moduleDefinition)
 * 'hilary::before::resolve': (scope, moduleName)
 * 'hilary::after::resolve': (scope, moduleName)
-* 'hilary::before\:\:new\:\:child': (scope, options)
+* 'hilary::before::new::child': (scope, options)
 * 'hilary::after::new::child': (scope, options, child)
 * 'hilary::error': (err)
 
