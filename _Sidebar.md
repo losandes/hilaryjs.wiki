@@ -16,6 +16,7 @@
 8. [The Pipeline](https://github.com/Acatar/hilaryjs/wiki/The-Pipeline)
 9. [Singletons](https://github.com/Acatar/hilaryjs/wiki/Singletons)
 10. [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint)
+11. [Bootstrapping Your App](https://github.com/Acatar/hilaryjs/wiki/Bootstrapper)
 
 ## Extensions
 * [Extending Hilary](https://github.com/Acatar/hilaryjs/wiki/Extending-Hilary)
