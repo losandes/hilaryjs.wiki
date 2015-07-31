@@ -2,19 +2,19 @@ There are several before and after events that you can tie into, to extend Hilar
 
 You can register multiple handlers per-event. Each time you register an event, an additional handler is registered to be fired upon that event.
 
-*tl;dr*
-* [``event::name``: (@params)]
-* ``hilary::before::register``: (scope, moduleName, moduleDefinition)
-* ``hilary::after::register``: (scope, moduleName, moduleDefinition)
-* ``hilary::before::resolve``: (scope, moduleName)
-* ``hilary::after::resolve``: (scope, moduleName)
-* ``hilary::before::new::child``: (scope, options)
-* ``hilary::after::new::child``: (scope, options, child)
-* ``hilary::error``: (err)
+**tl;dr**
+* [``event::name`` (@params)]
+* ``hilary::before::register`` (scope, moduleName, moduleDefinition)
+* ``hilary::after::register`` (scope, moduleName, moduleDefinition)
+* ``hilary::before::resolve`` (scope, moduleName)
+* ``hilary::after::resolve`` (scope, moduleName)
+* ``hilary::before::new::child`` (scope, options)
+* ``hilary::after::new::child`` (scope, options, child)
+* ``hilary::error`` (err)
 
 ###The before register event
 
-Before a module is registered, the "hilary::before::register" event is fired, if a function is registered. It accepts three arguments:
+Before a module is registered, the ``hilary::before::register`` event is fired, if a function is registered. It accepts three arguments:
 
 ```
 @param scope: the current scope
@@ -30,7 +30,7 @@ scope.registerEvent('hilary::before::register', function(scope, moduleName, modu
 
 ###The after register event
 
-After a module is registered, the "hilary::after::register" event is fired, if a funciton is registered. It accepts the same arguments as the "hilary::before::register" event.
+After a module is registered, the ``hilary::after::register`` event is fired, if a funciton is registered. It accepts the same arguments as the ``hilary::before::register`` event.
 ```JavaScript
 scope.registerEvent('hilary::after::register', function(scope, moduleName, moduleDefinition) {
     $(document).trigger('registered::' + moduleName);
@@ -39,7 +39,7 @@ scope.registerEvent('hilary::after::register', function(scope, moduleName, modul
 
 ###The before resolve event
 
-Before a module is resolved, the "hilary::before::resolve" event is fired, if a function is registered. This module accepts three arguments:
+Before a module is resolved, the ``hilary::before::resolve`` event is fired, if a function is registered. This module accepts three arguments:
 
 ```
 @param scope: the current scope
@@ -54,7 +54,7 @@ scope.registerEvent('hilary::before::resolve', function(scope, moduleName) {
 
 ###The after resolve event
 
-After the module(s) are resolved, the "hilary::after::resolve" event is fired, if a function is registered. It accepts the same arguments as the "hilary::before::resolve" event.
+After the module(s) are resolved, the ``hilary::after::resolve`` event is fired, if a function is registered. It accepts the same arguments as the ``hilary::before::resolve`` event.
 
 ```JavaScript
 scope.registerEvent('hilary::after::resolve', function(scope, moduleName) {
@@ -63,7 +63,7 @@ scope.registerEvent('hilary::after::resolve', function(scope, moduleName) {
 ```
 ###The before new child event
 
-Before a new child scope is created, the "hilary::before::new::child" event is fired, if a function is registered. It accepts two arguments:
+Before a new child scope is created, the ``hilary::before::new::child`` event is fired, if a function is registered. It accepts two arguments:
 
 ```
 @param scope: the current scope
@@ -78,7 +78,7 @@ scope.registerEvent('hilary::before::new::child', function (scope, options) {
 
 ###The after new child event
 
-After a new child scope is created, the "hilary::after::new::child" event is fired, if a function is registered. It accepts three arguments:
+After a new child scope is created, the ``hilary::after::new::child`` event is fired, if a function is registered. It accepts three arguments:
 
 ```
 @param scope: the current scope
@@ -94,7 +94,7 @@ scope.registerEvent('hilary::after::new::child', function (scope, options, child
 
 ###The error event
 
-When an error is encountered, the "hilary::error" event is fired, if a function is registered. It accepts one argument:
+When an error is encountered, the ``hilary::error`` event is fired, if a function is registered. It accepts one argument:
 
 ```
 @param err: the error that was thrown
