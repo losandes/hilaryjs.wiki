@@ -1,0 +1,1 @@
+Hilary includes a bootstrapper to help you compose and startup your app. It has an asynchronous pipeline, so you can perform io if needed.
