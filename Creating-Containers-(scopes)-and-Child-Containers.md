@@ -32,6 +32,13 @@ Hilary.scope('childScope').register(...);
 
 > Example uses of nested scoping include: tenant specific configurations, different scope lifetimes (i.e application lifetime and request lifetime), service-oriented scopes, and more.
 
+### Setting the Parent Container
+Sometimes, you already have two scopes that are defined, and you want to merge them into a parent, child relationship. To do this:
+
+```JavaScript
+Hilary.scope('child').setParentContainer(Hilary.scope('parent'));
+```
+
 ### Creating Containers with extensions
 To take advantage of extensions, such as AMD and Async, you can use the ``useAMD`` and ``useAsync`` functions (see Installing Hilary in Node.js and Referencing Hilary in the Browser for more info):
 
