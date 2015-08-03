@@ -234,10 +234,3 @@ scope.register({
     }
 });
 ```
-
-### Checking to see if a module exists
-You can check to see if a module exists using ``exists``, which returns a boolean: true if the modules exists, otherwise false.
-
-```JavaScript
-Hilary.scope('myScope').exists('myModule');
-```
