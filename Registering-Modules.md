@@ -222,7 +222,7 @@ scope.register({
     }
 });
 
-// register a module that implements multipls blueprints
+// register a module that implements multiple blueprints
 scope.register({
     name: 'foobar',
     blueprint: ['FooBlueprint', 'BarBlueprint'],
@@ -233,4 +233,11 @@ scope.register({
         };
     }
 });
+```
+
+### Checking to see if a module exists
+You can check to see if a module exists using ``exists``, which returns a boolean: true if the modules exists, otherwise false.
+
+```JavaScript
+Hilary.scope('myScope').exists('myModule');
 ```
