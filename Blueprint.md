@@ -95,7 +95,7 @@ var ICustomFoo = new Hilary.Blueprint({
 
 The validate function accepts two arguments. The first argument is the property on the implementation that matches the name of the property that is doing the validation. The second argument is the error array. If you push a message into the error array, it will be passed to the ``callback`` of the ``signatureMatches`` function, in the first parameter, and the result of ``signatureMatches`` will be ``false``. If your validation is truthy, take no action.
 
-## Properties as Blueprints
+## Nested Blueprints
 If a property of your Blueprint should implement another Blueprint, you can register the blueprint as such:
 
 ```JavaScript
