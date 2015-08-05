@@ -12,13 +12,18 @@ The following example takes advantage of all of these features, synchronously:
 ```JavaScript
 Hilary.scope('app').Bootstrapper({
     composeLifecycle: function (err, scope, pipeline) {
-        pipeline.registerEvent('hilary::before::register', function (scope, moduleInfo) {
-            console.log('app::before::register', moduleInfo);
+        pipeline.register.before.register(function (err, data) {
+            console.log('app::before::register', data.moduleInfo);
         });
     },    
     composeModules: function (err, scope) {
         var singleton = 'hello world!';
-        scope.register({ name: 'someSingleton', factory: function () { return singleton; } });
+        scope.register({ 
+            name: 'someSingleton',
+            factory: function () { 
+                return singleton; 
+            } 
+        });
     },
     onComposed: function (err, scope) {
         console.log(scope.resolve('someSingleton'));
@@ -31,18 +36,30 @@ And this example shows how you might proceed if you need to take advantage of th
 ```JavaScript
 Hilary.scope('app').Bootstrapper({
     composeLifecycle: function (err, scope, pipeline, next) {
-        $.get('/pipelines', function (data) {
-            pipeline.registerEvent('hilary::before::register', function (scope, moduleInfo) {
-                console.log('app::before::register', { moduleInfo: moduleInfo, data: data });
-            });
+        $.get('/pipelines', function (asyncData) {
+            pipeline.register.before.register(function (err, eventData) {
+                console.log('app::before::register', {
+                    eventData: eventData,
+                    asyncData: asyncData
+                });
+            });            
             
             next(err, scope);            
         });
     },    
     composeModules: function (err, scope, next) {
-        $.get('/modules', function (data) {
-            var singleton = 'hello world!';
-            scope.register({ name: 'someSingleton', factory: function () { return { singleton: singleton, data: data }; } });
+        var singleton = 'hello world!';
+        
+        $.get('/modules', function (asyncData) {
+            scope.register({ 
+                name: 'someSingleton', 
+                factory: function () { 
+                    return { 
+                        singleton: singleton, 
+                        data: asyncData 
+                    }; 
+                } 
+            });
             
             next(err, scope);
         });
