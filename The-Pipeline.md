@@ -220,11 +220,12 @@ Sometimes we only want an eventHandler to be executed once. All event handlers t
 
 ### Removing events after they execute
 
-Deciding whether or not an event can be removed is not always as simple as the ``once`` feature. For those scenarios, we have the ``remove`` feature. When the result of your ``remove`` function returns true, the event will be removed from the pipeline and will not be triggered again.
+Deciding whether or not an event can be removed is not always as simple as the ``once`` feature. To conditionally remove an event after it is triggered, use the ``remove`` feature. When ``remove`` returns true, the event will be removed from the pipeline and will not be triggered again.
 
 ```JavaScript
 // new Hilary().Bootstrapper({
-//    composeLifecycle: function (err, scope, pipeline) {        
+//    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.after.register(new scope.PipelineEvent({
             eventHandler: function(err, data) {
                 if (data.moduleInfo.name === 'someAsyncModule') {
@@ -238,6 +239,7 @@ Deciding whether or not an event can be removed is not always as simple as the `
                 }
             }
         }));
+
 //    }
 // });
 ```
