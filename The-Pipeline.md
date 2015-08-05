@@ -25,9 +25,11 @@ Before a module is registered, the ``hilary::before::register`` event is trigger
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.before.register(function (err, data) {
             $(document).trigger('registering::' + data.moduleInfo.name);
         });
+
 //    }
 // });
 
@@ -44,9 +46,11 @@ After a module is registered, the ``hilary::after::register`` event is triggered
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.after.register(function (err, data) {
             $(document).trigger('registered::' + data.moduleInfo.name);
         });
+
 //    }
 // });
 
@@ -70,9 +74,11 @@ Before a module is resolved, the ``hilary::before::resolve`` event is triggered,
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.before.resolve(function (err, data) {
             $(document).trigger('resolving::' + data.moduleName);
         });
+
 //    }
 // });
 
@@ -97,9 +103,11 @@ After the module(s) are resolved, the ``hilary::after::resolve`` event is trigge
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.after.resolve(function (err, data) {
             $(document).trigger('resolved::' + data.moduleName);
         });
+
 //    }
 // });
 
@@ -122,9 +130,11 @@ Before a new child scope is created, the ``hilary::before::new::child`` event is
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.before.newChild(function (err, data) {
             $(document).trigger('creatingChildContainer');
         });
+
 //    }
 // });
 
@@ -149,9 +159,11 @@ After a new child scope is created, the ``hilary::after::new::child`` event is t
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.after.newChild(function (err, data) {
             $(document).trigger('creatingChildContainer');
         });
+
 //    }
 // });
 
@@ -173,13 +185,16 @@ When an error is encountered, the ``hilary::error`` event is triggered, if a fun
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.on.error(function (err) {
             $(document).trigger('error');
         });
+
 //    }
 // });
 
 // OR
+
 scope.registerEvent('hilary::error', function (err) {
     $(document).trigger('error');
 });
@@ -205,7 +220,8 @@ Sometimes we only want an eventHandler to be executed once. All event handlers t
 
 ```JavaScript
 // new Hilary().Bootstrapper({
-//     composeLifecycle: function (err, scope, pipeline) {        
+//     composeLifecycle: function (err, scope, pipeline) {
+
         pipeline.register.after.resolve(new scope.PipelineEvent({
             eventHandler: function(err, data) {
                 if (data.moduleName === 'someAsyncModule') {
@@ -214,6 +230,7 @@ Sometimes we only want an eventHandler to be executed once. All event handlers t
             },
             once: true
         }));
+
 //    }
 // });
 ```
