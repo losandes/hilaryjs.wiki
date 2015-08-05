@@ -74,3 +74,37 @@ Hilary.scope('app').Bootstrapper({
     }
 });
 ```
+
+### Composing the lifecycle
+The first function in the pipeline gives you the ability to compose the lifecycle. This is first so you can register your events before module composition, and especially to define your error handling (Hilary does not throw errors - it emits them). ``composeLifecycle`` receives up to four arguments:
+
+- **err** (Error): an error object, if an error occurred earlier in the pipeline
+- **scope** (Hilary.scope): The current scope
+- **pipeline** (Object): the [pipeline](/Acatar/hilaryjs/wiki/The-Pipeline) for the current scope
+- **next** (Function): gives you the ability to control when the next event in the pipeline is executed (this must be executed for the pipeline to continue!)
+
+### Composing modules
+Module composition occurs after the lifecycle is defined, in the ``composeModules`` function. This represents the ["root" of your composition](http://blog.ploeh.dk/2011/07/28/CompositionRoot/), and is meant to be used to declare/affect your dependency graph (i.e. modules that ask for IFoo receive the SpecialFoo implementation). It is It receives up to three arguments:
+
+- **err** (Error): an error object, if an error occurred earlier in the pipeline
+- **scope** (Hilary.scope): The current scope
+- **next** (Function): gives you the ability to control when the next event in the pipeline is executed (this must be executed for the pipeline to continue!)
+
+> Note that if you need to resolve something in ``composeModules``, you should use a factory pattern. No modules should be resolved directly in ``composeModules``, as it implies that the order in which modules are loaded and registered matters.
+
+```JavaScript
+// Hilary.scope('app').Bootstrapper({
+//    composeLifecycle: ...
+
+    composeModules: function (err, scope) {
+        scope.register({ 
+            name: 'IFoo',
+            factory: function () { 
+                return scope.resolve('SpecialFoo'); 
+            } 
+        });
+    },
+
+//    onComposed: ...
+// });
+```
