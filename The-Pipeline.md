@@ -4,27 +4,37 @@ You can register multiple handlers per-event. Each time you register an event, a
 
 **tl;dr**
 * [``event::name`` (@params)]
-* ``hilary::before::register`` (scope, moduleName, moduleDefinition)
-* ``hilary::after::register`` (scope, moduleName, moduleDefinition)
+* ``hilary::before::register`` (scope, moduleInfo)
+* ``hilary::after::register`` (scope, moduleInfo)
 * ``hilary::before::resolve`` (scope, moduleName)
-* ``hilary::after::resolve`` (scope, moduleName)
+* ``hilary::after::resolve`` (scope, name, result)
 * ``hilary::before::new::child`` (scope, options)
 * ``hilary::after::new::child`` (scope, options, child)
 * ``hilary::error`` (err)
 
 ###The before register event
 
-Before a module is registered, the ``hilary::before::register`` event is fired, if a function is registered. It accepts three arguments:
+Before a module is registered, the ``hilary::before::register`` event is fired, if a function is registered. It accepts two arguments:
 
 ```
-@param scope: the current scope
-@param moduleName (string): the name of the module
-@param moduleDefinition (object literal, function, or HilaryModule): the module definition
+@param err: an exception if one was passed from earlier in the pipeline
+@param data.scope: the current scope
+@param data.moduleInfo (HilaryModule): the module definition
 ```
 
 ```JavaScript
-scope.registerEvent('hilary::before::register', function(scope, moduleName, moduleDefinition) {
-    $(document).trigger('registering::' + moduleName);
+scope.Bootstrapper({
+    composeLifecycle: function (err, scope, pipeline) {
+        pipeline.register.before.register(function (err, data) {
+            $(document).trigger('registering::' + data.moduleInfo.name);
+        });
+    }
+});
+
+// OR
+
+scope.registerEvent('hilary::before::register', function(err, data) {
+    $(document).trigger('registering::' + data.moduleInfo.name);
 });
 ```
 
@@ -32,33 +42,71 @@ scope.registerEvent('hilary::before::register', function(scope, moduleName, modu
 
 After a module is registered, the ``hilary::after::register`` event is fired, if a funciton is registered. It accepts the same arguments as the ``hilary::before::register`` event.
 ```JavaScript
-scope.registerEvent('hilary::after::register', function(scope, moduleName, moduleDefinition) {
-    $(document).trigger('registered::' + moduleName);
+scope.Bootstrapper({
+    composeLifecycle: function (err, scope, pipeline) {
+        pipeline.register.after.register(function (err, data) {
+            $(document).trigger('registered::' + data.moduleInfo.name);
+        });
+    }
+});
+
+// OR
+
+scope.registerEvent('hilary::after::register', function(err, data) {
+    $(document).trigger('registered::' + data.moduleInfo.name);
 });
 ```
 
 ###The before resolve event
 
-Before a module is resolved, the ``hilary::before::resolve`` event is fired, if a function is registered. This module accepts three arguments:
+Before a module is resolved, the ``hilary::before::resolve`` event is fired, if a function is registered. This module accepts two arguments:
 
 ```
-@param scope: the current scope
-@param moduleName (string): the qualified name that the module can be located by in the scope
+@param err: an exception if one was passed from earlier in the pipeline
+@param data.scope: the current scope
+@param data.moduleName (string): the qualified name that the module can be located by in the scope
 ```
 
 ```JavaScript
-scope.registerEvent('hilary::before::resolve', function(scope, moduleName) {
-    $(document).trigger('resolving::' + moduleName);
+scope.Bootstrapper({
+    composeLifecycle: function (err, scope, pipeline) {
+        pipeline.register.before.resolve(function (err, data) {
+            $(document).trigger('resolving::' + data.moduleName);
+        });
+    }
+});
+
+// OR
+
+scope.registerEvent('hilary::before::resolve', function(err, data) {
+    $(document).trigger('resolving::' + data.moduleName);
 });
 ```
 
 ###The after resolve event
 
-After the module(s) are resolved, the ``hilary::after::resolve`` event is fired, if a function is registered. It accepts the same arguments as the ``hilary::before::resolve`` event.
+After the module(s) are resolved, the ``hilary::after::resolve`` event is fired, if a function is registered. It accepts similar arguments as the ``hilary::before::resolve`` event.
+
+```
+@param err: an exception if one was passed from earlier in the pipeline
+@param data.scope: the current scope
+@param data.moduleName (string): the qualified name that the module can be located by in the scope
+@param data.result (object): the module that was resolved
+```
 
 ```JavaScript
-scope.registerEvent('hilary::after::resolve', function(scope, moduleName) {
-    $(document).trigger('resolved::' + moduleName);
+scope.Bootstrapper({
+    composeLifecycle: function (err, scope, pipeline) {
+        pipeline.register.after.resolve(function (err, data) {
+            $(document).trigger('resolved::' + data.moduleName);
+        });
+    }
+});
+
+// OR
+
+scope.registerEvent('hilary::after::resolve', function(err, data) {
+    $(document).trigger('resolved::' + data.moduleName);
 });
 ```
 ###The before new child event
@@ -66,28 +114,50 @@ scope.registerEvent('hilary::after::resolve', function(scope, moduleName) {
 Before a new child scope is created, the ``hilary::before::new::child`` event is fired, if a function is registered. It accepts two arguments:
 
 ```
-@param scope: the current scope
-@param options: any options that were passed into createChildContainer
+@param err: an exception if one was passed from earlier in the pipeline
+@param data.scope: the current scope
+@param data.options: any options that were passed into createChildContainer
 ```
 
 ```JavaScript
-scope.registerEvent('hilary::before::new::child', function (scope, options) {
+scope.Bootstrapper({
+    composeLifecycle: function (err, scope, pipeline) {
+        pipeline.register.before.newChild(function (err, data) {
+            $(document).trigger('creatingChildContainer');
+        });
+    }
+});
+
+// OR
+
+scope.registerEvent('hilary::before::new::child', function (err, data) {
     $(document).trigger('creatingChildContainer');
 });
 ```
 
 ###The after new child event
 
-After a new child scope is created, the ``hilary::after::new::child`` event is fired, if a function is registered. It accepts three arguments:
+After a new child scope is created, the ``hilary::after::new::child`` event is fired, if a function is registered. It accepts two arguments:
 
 ```
-@param scope: the current scope
-@param options: any options that were passed into createChildContainer
-@param child: the new child hilary instance
+@param err: an exception if one was passed from earlier in the pipeline
+@param data.scope: the current scope
+@param data.options: any options that were passed into createChildContainer
+@param data.child: the new child hilary instance
 ```
 
 ```JavaScript
-scope.registerEvent('hilary::after::new::child', function (scope, options, child) {
+scope.Bootstrapper({
+    composeLifecycle: function (err, scope, pipeline) {
+        pipeline.register.after.newChild(function (err, data) {
+            $(document).trigger('creatingChildContainer');
+        });
+    }
+});
+
+// OR
+
+scope.registerEvent('hilary::after::new::child', function (err, data) {
     $(document).trigger('createdChildContainer');
 });
 ```
@@ -101,6 +171,15 @@ When an error is encountered, the ``hilary::error`` event is fired, if a functio
 ```
 
 ```JavaScript
+scope.Bootstrapper({
+    composeLifecycle: function (err, scope, pipeline) {
+        pipeline.register.on.error(function (err) {
+            $(document).trigger('error');
+        });
+    }
+});
+
+// OR
 scope.registerEvent('hilary::error', function (err) {
     $(document).trigger('error');
 });
