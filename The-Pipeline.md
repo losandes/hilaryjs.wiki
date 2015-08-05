@@ -197,6 +197,8 @@ You can just register a function as an event handler, when registering pipeline 
     - *err*: any error passed from earlier in the PipelineEvents
     - *data*: the payload varies by event type
 
+> note that ``once`` and ``remove`` are not intended to be used together. ``once`` trumps ``remove``.
+
 ###Limiting an event to one execution
 
 Sometimes we only want an eventHandler to be executed once. All event handlers that are registered in Hilary can be configured to behave this way by adding a ``once`` property to the eventHandler.
