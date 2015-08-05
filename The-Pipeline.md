@@ -1,6 +1,4 @@
-There are several before and after events that you can tie into, to extend Hilary or to impact all registrations or resolutions.  All of these events can be leveraged by registering a function with the appropriate key name.
-
-You can register multiple handlers per-event. Each time you register an event, an additional handler is registered to be triggered upon that event.
+Hilary emits several events, which you can register handlers for. Each event supports multiple handlers, which are executed in the order in which they were registered. The handlers pass an error argument, and a payload onto the next handler/step in the pipeline, so there is opportunity to affect an operations outcome (i.e. you could load data or JavaScript from a server before continuing, or post a log message).
 
 **tl;dr**
 * [``event::name`` (@params)]
@@ -11,6 +9,8 @@ You can register multiple handlers per-event. Each time you register an event, a
 * ``hilary::before::new::child`` (scope, options)
 * ``hilary::after::new::child`` (scope, options, child)
 * ``hilary::error`` (err)
+
+> note that the examples in this article comment out the ``composeLifecycle`` function of a ``Bootstrapper``. This is to illustrate that the recommended way to register events is in the ``composeLifecycle`` function. The pipeline can also be found at ``scope.getContext().pipeline``. ``scope.registerEvent`` is deprecated.
 
 ### Registering a before-register event
 
@@ -32,12 +32,6 @@ Before a module is registered, the ``hilary::before::register`` event is trigger
 
 //    }
 // });
-
-// OR
-
-scope.registerEvent('hilary::before::register', function(err, data) {
-    $(document).trigger('registering::' + data.moduleInfo.name);
-});
 ```
 
 ### Registering an after-register event
@@ -53,12 +47,6 @@ After a module is registered, the ``hilary::after::register`` event is triggered
 
 //    }
 // });
-
-// OR
-
-scope.registerEvent('hilary::after::register', function(err, data) {
-    $(document).trigger('registered::' + data.moduleInfo.name);
-});
 ```
 
 ### Registering a before-resolve event
@@ -81,12 +69,6 @@ Before a module is resolved, the ``hilary::before::resolve`` event is triggered,
 
 //    }
 // });
-
-// OR
-
-scope.registerEvent('hilary::before::resolve', function(err, data) {
-    $(document).trigger('resolving::' + data.moduleName);
-});
 ```
 
 ### Registering an after-resolve event
@@ -110,13 +92,8 @@ After the module(s) are resolved, the ``hilary::after::resolve`` event is trigge
 
 //    }
 // });
-
-// OR
-
-scope.registerEvent('hilary::after::resolve', function(err, data) {
-    $(document).trigger('resolved::' + data.moduleName);
-});
 ```
+
 ### Registering a before-new-child event
 
 Before a new child scope is created, the ``hilary::before::new::child`` event is triggered, if a function is registered. It accepts two arguments:
@@ -137,12 +114,6 @@ Before a new child scope is created, the ``hilary::before::new::child`` event is
 
 //    }
 // });
-
-// OR
-
-scope.registerEvent('hilary::before::new::child', function (err, data) {
-    $(document).trigger('creatingChildContainer');
-});
 ```
 
 ### Registering an after-new-child event
@@ -166,12 +137,6 @@ After a new child scope is created, the ``hilary::after::new::child`` event is t
 
 //    }
 // });
-
-// OR
-
-scope.registerEvent('hilary::after::new::child', function (err, data) {
-    $(document).trigger('createdChildContainer');
-});
 ```
 
 ### Registering an error event
@@ -192,12 +157,6 @@ When an error is encountered, the ``hilary::error`` event is triggered, if a fun
 
 //    }
 // });
-
-// OR
-
-scope.registerEvent('hilary::error', function (err) {
-    $(document).trigger('error');
-});
 ```
 
 ### The PipelineEvent
