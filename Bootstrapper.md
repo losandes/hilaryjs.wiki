@@ -108,3 +108,10 @@ Module composition occurs after the lifecycle is defined, in the ``composeModule
 //    onComposed: ...
 // });
 ```
+
+### Finally - onComposed
+
+At the end of the pipeline, ``onComposed`` is called. This is where you start your app, and the point at which it is safe to start resolving modules. It is It receives two arguments:
+
+- **err** (Error): an error object, if an error occurred earlier in the pipeline
+- **scope** (Hilary.scope): The current scope
