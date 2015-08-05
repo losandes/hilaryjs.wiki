@@ -217,6 +217,7 @@ Deciding whether or not an event can be removed is not always as simple as the `
                     // do something
                 }
             },
+            // remove: when
             remove: function (err, data) {
                 if (data.moduleInfo.name === 'someAsyncModule') {
                     return true;
