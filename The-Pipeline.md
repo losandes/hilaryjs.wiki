@@ -1,6 +1,6 @@
 There are several before and after events that you can tie into, to extend Hilary or to impact all registrations or resolutions.  All of these events can be leveraged by registering a function with the appropriate key name.
 
-You can register multiple handlers per-event. Each time you register an event, an additional handler is registered to be fired upon that event.
+You can register multiple handlers per-event. Each time you register an event, an additional handler is registered to be triggered upon that event.
 
 **tl;dr**
 * [``event::name`` (@params)]
@@ -14,7 +14,7 @@ You can register multiple handlers per-event. Each time you register an event, a
 
 ### Registering a before-register event
 
-Before a module is registered, the ``hilary::before::register`` event is fired, if a function is registered. It accepts two arguments:
+Before a module is registered, the ``hilary::before::register`` event is triggered, if a function is registered. It accepts two arguments:
 
 ```
 @param err: an exception if one was passed from earlier in the pipeline
@@ -40,7 +40,7 @@ scope.registerEvent('hilary::before::register', function(err, data) {
 
 ### Registering an after-register event
 
-After a module is registered, the ``hilary::after::register`` event is fired, if a funciton is registered. It accepts the same arguments as the ``hilary::before::register`` event.
+After a module is registered, the ``hilary::after::register`` event is triggered, if a function is registered. It accepts the same arguments as the ``hilary::before::register`` event.
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
@@ -59,7 +59,7 @@ scope.registerEvent('hilary::after::register', function(err, data) {
 
 ### Registering a before-resolve event
 
-Before a module is resolved, the ``hilary::before::resolve`` event is fired, if a function is registered. This module accepts two arguments:
+Before a module is resolved, the ``hilary::before::resolve`` event is triggered, if a function is registered. This module accepts two arguments:
 
 ```
 @param err: an exception if one was passed from earlier in the pipeline
@@ -85,7 +85,7 @@ scope.registerEvent('hilary::before::resolve', function(err, data) {
 
 ### Registering an after-resolve event
 
-After the module(s) are resolved, the ``hilary::after::resolve`` event is fired, if a function is registered. It accepts similar arguments as the ``hilary::before::resolve`` event.
+After the module(s) are resolved, the ``hilary::after::resolve`` event is triggered, if a function is registered. It accepts similar arguments as the ``hilary::before::resolve`` event.
 
 ```
 @param err: an exception if one was passed from earlier in the pipeline
@@ -111,7 +111,7 @@ scope.registerEvent('hilary::after::resolve', function(err, data) {
 ```
 ### Registering a before-new-child event
 
-Before a new child scope is created, the ``hilary::before::new::child`` event is fired, if a function is registered. It accepts two arguments:
+Before a new child scope is created, the ``hilary::before::new::child`` event is triggered, if a function is registered. It accepts two arguments:
 
 ```
 @param err: an exception if one was passed from earlier in the pipeline
@@ -137,7 +137,7 @@ scope.registerEvent('hilary::before::new::child', function (err, data) {
 
 ### Registering an after-new-child event
 
-After a new child scope is created, the ``hilary::after::new::child`` event is fired, if a function is registered. It accepts two arguments:
+After a new child scope is created, the ``hilary::after::new::child`` event is triggered, if a function is registered. It accepts two arguments:
 
 ```
 @param err: an exception if one was passed from earlier in the pipeline
@@ -164,7 +164,7 @@ scope.registerEvent('hilary::after::new::child', function (err, data) {
 
 ### Registering an error event
 
-When an error is encountered, the ``hilary::error`` event is fired, if a function is registered. It accepts one argument:
+When an error is encountered, the ``hilary::error`` event is triggered, if a function is registered. It accepts one argument:
 
 ```
 @param err: the error that was thrown
@@ -188,14 +188,14 @@ scope.registerEvent('hilary::error', function (err) {
 ### The PipelineEvent
 You can just register a function as an event handler, when registering pipeline events. When you need to register a more complex eventHandler, it's best to do this with a ``PipelineEvent``. PipelineEvents accept one argument with the following acceptable properties:
 
-* eventHandler (Function): The action to be taken when the event is triggered. It accepts up to three arguments: ``err``, ``data``, ``next``:
-    * err: any error passed from earlier in the PipelineEvents
-    * data: the payload varies by event type
-    * next: a callback function for async operations. When this argument is present, it must be called to continue the pipeline, otherwise, the operation will never complete.
-* once (Boolean): when true, this event will be removed after the first time it is triggered.  
-* remove (Function): When this function returns true, the eventHandler will be removed from the pipeline, and will not be triggered again. It accepts two arguments:
-    * err: any error passed from earlier in the PipelineEvents
-    * data: the payload varies by event type
+- **eventHandler** (Function): The action to be taken when the event is triggered. It accepts up to three arguments: ``err``, ``data``, ``next``:
+    - *err*: any error passed from earlier in the PipelineEvents
+    - *data*: the payload varies by event type
+    - *next*: a callback function for async operations. When this argument is present, it must be called to continue the pipeline, otherwise, the operation will never complete.
+- **once** (Boolean): when true, this event will be removed after the first time it is triggered.  
+- **remove** (Function): When this function returns true, the eventHandler will be removed from the pipeline, and will not be triggered again. It accepts two arguments:
+    - *err*: any error passed from earlier in the PipelineEvents
+    - *data*: the payload varies by event type
 
 ###Limiting an event to one execution
 
@@ -216,9 +216,9 @@ Sometimes we only want an eventHandler to be executed once. All event handlers t
 // });
 ```
 
-### Removing events after they're fired
+### Removing events after they execute
 
-Deciding whether or not an event can be removed is not always as simple as the ``once`` feature. For those scenarios, we have the ``remove`` feature. When the result of your ``remove`` function returns true, the event will be removed from the pipeline and will not fire again.
+Deciding whether or not an event can be removed is not always as simple as the ``once`` feature. For those scenarios, we have the ``remove`` feature. When the result of your ``remove`` function returns true, the event will be removed from the pipeline and will not be triggered again.
 
 ```JavaScript
 // new Hilary().Bootstrapper({
