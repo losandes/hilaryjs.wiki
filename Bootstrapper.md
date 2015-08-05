@@ -1,7 +1,7 @@
 Hilary includes a Bootstrapper to help you compose and startup your app. It has an asynchronous pipeline, so you can perform io if needed.
 
 ## The Bootstrapper Pipeline
-Hilary's Bootstrapper has a simple (a)synchronous pipeline with the following components, which are listed in the order in which they are executed. The err object and scope are passed through each component, unless you circumvent that behavior by using the next argument (see the async example).
+Hilary's Bootstrapper has a simple (a)synchronous pipeline with the following components, which are listed in the order in which they are executed. The err object and scope are passed through each component, unless you circumvent that behavior by using the next argument (see the [async example](#asynchronous-bootstrapping)).
 
 1. composeLifecycle
 2. composeModules
