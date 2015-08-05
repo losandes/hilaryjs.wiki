@@ -23,13 +23,13 @@ Before a module is registered, the ``hilary::before::register`` event is fired, 
 ```
 
 ```JavaScript
-scope.Bootstrapper({
-    composeLifecycle: function (err, scope, pipeline) {
+// scope.Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {
         pipeline.register.before.register(function (err, data) {
             $(document).trigger('registering::' + data.moduleInfo.name);
         });
-    }
-});
+//    }
+// });
 
 // OR
 
@@ -42,13 +42,13 @@ scope.registerEvent('hilary::before::register', function(err, data) {
 
 After a module is registered, the ``hilary::after::register`` event is fired, if a funciton is registered. It accepts the same arguments as the ``hilary::before::register`` event.
 ```JavaScript
-scope.Bootstrapper({
-    composeLifecycle: function (err, scope, pipeline) {
+// scope.Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {
         pipeline.register.after.register(function (err, data) {
             $(document).trigger('registered::' + data.moduleInfo.name);
         });
-    }
-});
+//    }
+// });
 
 // OR
 
@@ -68,13 +68,13 @@ Before a module is resolved, the ``hilary::before::resolve`` event is fired, if 
 ```
 
 ```JavaScript
-scope.Bootstrapper({
-    composeLifecycle: function (err, scope, pipeline) {
+// scope.Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {
         pipeline.register.before.resolve(function (err, data) {
             $(document).trigger('resolving::' + data.moduleName);
         });
-    }
-});
+//    }
+// });
 
 // OR
 
@@ -95,13 +95,13 @@ After the module(s) are resolved, the ``hilary::after::resolve`` event is fired,
 ```
 
 ```JavaScript
-scope.Bootstrapper({
-    composeLifecycle: function (err, scope, pipeline) {
+// scope.Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {
         pipeline.register.after.resolve(function (err, data) {
             $(document).trigger('resolved::' + data.moduleName);
         });
-    }
-});
+//    }
+// });
 
 // OR
 
@@ -120,13 +120,13 @@ Before a new child scope is created, the ``hilary::before::new::child`` event is
 ```
 
 ```JavaScript
-scope.Bootstrapper({
-    composeLifecycle: function (err, scope, pipeline) {
+// scope.Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {
         pipeline.register.before.newChild(function (err, data) {
             $(document).trigger('creatingChildContainer');
         });
-    }
-});
+//    }
+// });
 
 // OR
 
@@ -147,13 +147,13 @@ After a new child scope is created, the ``hilary::after::new::child`` event is f
 ```
 
 ```JavaScript
-scope.Bootstrapper({
-    composeLifecycle: function (err, scope, pipeline) {
+// scope.Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {
         pipeline.register.after.newChild(function (err, data) {
             $(document).trigger('creatingChildContainer');
         });
-    }
-});
+//    }
+// });
 
 // OR
 
@@ -171,13 +171,13 @@ When an error is encountered, the ``hilary::error`` event is fired, if a functio
 ```
 
 ```JavaScript
-scope.Bootstrapper({
-    composeLifecycle: function (err, scope, pipeline) {
+// scope.Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {
         pipeline.register.on.error(function (err) {
             $(document).trigger('error');
         });
-    }
-});
+//    }
+// });
 
 // OR
 scope.registerEvent('hilary::error', function (err) {
@@ -190,12 +190,39 @@ scope.registerEvent('hilary::error', function (err) {
 Sometimes we only want an eventHandler to be executed once. All event handlers that are registered in Hilary can be configured to behave this way by adding a ``once`` property to the eventHandler.
 
 ```JavaScript
-var eventHandler = function(scope, moduleName) {
-    if (moduleName === 'someAsyncModule') {
-        // do something
-    }
-};
-eventHandler.once = true;
+// new Hilary().Bootstrapper({
+//     composeLifecycle: function (err, scope, pipeline) {        
+        pipeline.register.after.resolve(new scope.PipelineEvent({
+            eventHandler: function(err, data) {
+                if (data.moduleName === 'someAsyncModule') {
+                    // do something
+                }
+            },
+            once: true
+        }));
+//    }
+// });
+```
 
-scope.registerEvent('hilary::after::resolve', eventHandler);
+### Removing events after they're fired
+
+Deciding whether or not an event can be removed is not always as simple as the ``once`` feature. For those scenarios, we have the ``remove`` feature. When the result of your ``remove`` function returns true, the event will be removed from the pipeline and will not fire again.
+
+```JavaScript
+// new Hilary().Bootstrapper({
+//    composeLifecycle: function (err, scope, pipeline) {        
+        pipeline.register.after.register(new scope.PipelineEvent({
+            eventHandler: function(err, data) {
+                if (data.moduleInfo.name === 'someAsyncModule') {
+                    // do something
+                }
+            },
+            remove: function (err, data) {
+                if (data.moduleInfo.name === 'someAsyncModule') {
+                    return true;
+                }
+            }
+        }));
+//    }
+// });
 ```
