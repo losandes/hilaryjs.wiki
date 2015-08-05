@@ -185,6 +185,18 @@ scope.registerEvent('hilary::error', function (err) {
 });
 ```
 
+### The PipelineEvent
+You can just register a function as an event handler, when registering pipeline events. When you need to register a more complex eventHandler, it's best to do this with a ``PipelineEvent``. PipelineEvents accept one argument with the following acceptable properties:
+
+* eventHandler (Function): The action to be taken when the event is triggered. It accepts up to three arguments: ``err``, ``data``, ``next``:
+    * err: any error passed from earlier in the PipelineEvents
+    * data: the payload varies by event type
+    * next: a callback function for async operations. When this argument is present, it must be called to continue the pipeline, otherwise, the operation will never complete.
+* once (Boolean): when true, this event will be removed after the first time it is triggered.  
+* remove (Function): When this function returns true, the eventHandler will be removed from the pipeline, and will not be triggered again. It accepts two arguments:
+    * err: any error passed from earlier in the PipelineEvents
+    * data: the payload varies by event type
+
 ###Limiting an event to one execution
 
 Sometimes we only want an eventHandler to be executed once. All event handlers that are registered in Hilary can be configured to behave this way by adding a ``once`` property to the eventHandler.
