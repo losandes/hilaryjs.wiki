@@ -1,32 +1,38 @@
 Hilary emits several events, which you can register handlers for. Each event supports multiple handlers, which are executed in the order in which they were registered. The handlers pass an error argument, and a payload onto the next handler/step in the pipeline, so there is opportunity to affect an operations outcome (i.e. you could load data or JavaScript from a server before continuing, or post a log message).
 
-**tl;dr**
-* [``event::name`` (@params)]
-* ``hilary::before::register`` (scope, moduleInfo)
-* ``hilary::after::register`` (scope, moduleInfo)
-* ``hilary::before::resolve`` (scope, moduleName)
-* ``hilary::after::resolve`` (scope, name, result)
-* ``hilary::before::new::child`` (scope, options)
-* ``hilary::after::new::child`` (scope, options, child)
-* ``hilary::error`` (err)
+### tl;dr
 
-> note that the examples in this article comment out the ``composeLifecycle`` function of a ``Bootstrapper``. This is to illustrate that the recommended way to register events is in the ``composeLifecycle`` function. The pipeline can also be found at ``scope.getContext().pipeline``. ``scope.registerEvent`` is deprecated.
+#### Handlers
+* pipeline.before.register(err, data, next)
+* pipeline.after.register(err, data, next)
+* pipeline.before.resolve(err, data, next)
+* pipeline.after.resolve(err, data, next)
+* pipeline.before.newChild(err, data, next)
+* pipeline.after.newChild(err, data, next)
+* pipeline.on.error(err)
+
+#### Params
+- @param **err** (Error): an exception if one was passed from earlier in the pipeline
+- @param **data** (Object): the payload of the data argument depends on the event (details provided per event)
+- @param **next** (Function)(optional): When next is declared in your routeHandler, it must be executed to continue the pipeline. This gives you the opportunity to run asynchronous operations in your handler.
+
+> note that the examples in this article comment out the ``composeLifecycle`` function of a ``Bootstrapper``. This is to illustrate that the recommended way to register events is in the ``composeLifecycle`` function. The pipeline can also be found at ``scope.getContext().pipeline``. 
+
+> ``scope.registerEvent`` is deprecated.
 
 ### Registering a before-register event
-
-Before a module is registered, the ``hilary::before::register`` event is triggered, if a function is registered. It accepts two arguments:
+Before a module is registered, the ``hilary::before::register`` event is triggered. The data payload includes:
 
 ```
-@param err: an exception if one was passed from earlier in the pipeline
-@param data.scope: the current scope
-@param data.moduleInfo (HilaryModule): the module definition
+@param scope: the current scope
+@param moduleInfo (HilaryModule): the module definition
 ```
 
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
 
-        pipeline.register.before.register(function (err, data) {
+        pipeline.before.register(function (err, data) {
             $(document).trigger('registering::' + data.moduleInfo.name);
         });
 
@@ -35,8 +41,13 @@ Before a module is registered, the ``hilary::before::register`` event is trigger
 ```
 
 ### Registering an after-register event
+After a module is registered, the ``hilary::after::register`` event is triggered. The data payload includes:
 
-After a module is registered, the ``hilary::after::register`` event is triggered, if a function is registered. It accepts the same arguments as the ``hilary::before::register`` event.
+```
+@param scope: the current scope
+@param moduleInfo (HilaryModule): the module definition
+```
+
 ```JavaScript
 // scope.Bootstrapper({
 //    composeLifecycle: function (err, scope, pipeline) {
@@ -50,13 +61,11 @@ After a module is registered, the ``hilary::after::register`` event is triggered
 ```
 
 ### Registering a before-resolve event
-
-Before a module is resolved, the ``hilary::before::resolve`` event is triggered, if a function is registered. This module accepts two arguments:
+Before a module is resolved, the ``hilary::before::resolve`` event is triggered. The data payload includes:
 
 ```
-@param err: an exception if one was passed from earlier in the pipeline
-@param data.scope: the current scope
-@param data.moduleName (string): the qualified name that the module can be located by in the scope
+@param scope: the current scope
+@param moduleName (string): the qualified name that the module can be located by in the scope
 ```
 
 ```JavaScript
@@ -72,14 +81,12 @@ Before a module is resolved, the ``hilary::before::resolve`` event is triggered,
 ```
 
 ### Registering an after-resolve event
-
-After the module(s) are resolved, the ``hilary::after::resolve`` event is triggered, if a function is registered. It accepts similar arguments as the ``hilary::before::resolve`` event.
+After a module is resolved, the ``hilary::after::resolve`` event is triggered. The data payload includes:
 
 ```
-@param err: an exception if one was passed from earlier in the pipeline
-@param data.scope: the current scope
-@param data.moduleName (string): the qualified name that the module can be located by in the scope
-@param data.result (object): the module that was resolved
+@param scope: the current scope
+@param moduleName (string): the qualified name that the module can be located by in the scope
+@param result (object): the module that was resolved
 ```
 
 ```JavaScript
@@ -95,13 +102,11 @@ After the module(s) are resolved, the ``hilary::after::resolve`` event is trigge
 ```
 
 ### Registering a before-new-child event
-
-Before a new child scope is created, the ``hilary::before::new::child`` event is triggered, if a function is registered. It accepts two arguments:
+Before a new child container is created, the ``hilary::before::new::child`` event is triggered. The data payload includes:
 
 ```
-@param err: an exception if one was passed from earlier in the pipeline
-@param data.scope: the current scope
-@param data.options: any options that were passed into createChildContainer
+@param scope: the current scope
+@param options: any options that were passed into createChildContainer
 ```
 
 ```JavaScript
@@ -117,14 +122,12 @@ Before a new child scope is created, the ``hilary::before::new::child`` event is
 ```
 
 ### Registering an after-new-child event
-
-After a new child scope is created, the ``hilary::after::new::child`` event is triggered, if a function is registered. It accepts two arguments:
+After a new child container is created, the ``hilary::after::new::child`` event is triggered. The data payload includes:
 
 ```
-@param err: an exception if one was passed from earlier in the pipeline
-@param data.scope: the current scope
-@param data.options: any options that were passed into createChildContainer
-@param data.child: the new child hilary instance
+@param scope: the current scope
+@param options: any options that were passed into createChildContainer
+@param child: the new child hilary instance
 ```
 
 ```JavaScript
@@ -140,12 +143,9 @@ After a new child scope is created, the ``hilary::after::new::child`` event is t
 ```
 
 ### Registering an error event
+When an error is encountered, the ``hilary::error`` event is triggered. The err argument of this may be manipulated from its original form: Gidget attempts to transform errors into JavaScript Error objects.
 
-When an error is encountered, the ``hilary::error`` event is triggered, if a function is registered. It accepts one argument:
-
-```
-@param err: the error that was thrown
-```
+For instance, if the error, ``{ status: 500, message: 'whoops!' }``, is passed through the pipeline and Hilary emits that error, ``err.message`` would equal 'whoops!' and ``err.data`` would equal ``{ status: 500, message: 'whoops!' }``.
 
 ```JavaScript
 // scope.Bootstrapper({
