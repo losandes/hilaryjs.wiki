@@ -143,7 +143,7 @@ After a new child container is created, the ``hilary::after::new::child`` event 
 ```
 
 ### Registering an error event
-When an error is encountered, the ``hilary::error`` event is triggered. The err argument of this may be manipulated from its original form: Gidget attempts to transform errors into JavaScript Error objects.
+When an error is encountered, the ``hilary::error`` event is triggered. The err argument of this may be manipulated from its original form: Hilary attempts to transform errors into JavaScript Error objects.
 
 For instance, if the error, ``{ status: 500, message: 'whoops!' }``, is passed through the pipeline and Hilary emits that error, ``err.message`` would equal 'whoops!' and ``err.data`` would equal ``{ status: 500, message: 'whoops!' }``.
 
