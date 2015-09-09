@@ -20,6 +20,10 @@ var IFoo = new Hilary.Blueprint({
     dec: {
         type: 'decimal',
         places: 2
+    },
+    nullable: {
+        type: 'string',
+        required: false
     }
 });
 ```
@@ -94,6 +98,11 @@ var ICustomFoo = new Hilary.Blueprint({
 ```
 
 The validate function accepts two arguments. The first argument is the property on the implementation that matches the name of the property that is doing the validation. The second argument is the error array. If you push a message into the error array, it will be passed to the ``callback`` of the ``signatureMatches`` function, in the first parameter, and the result of ``signatureMatches`` will be ``false``. If your validation is truthy, take no action.
+
+## Nullable Properties
+One great use for Blueprints is to validate a payload coming from a client, or to validate options being passed into a constructor. Sometimes, we don't require a property but would like to validate the property if a value is assigned. That's where the `required` argument comes in.
+
+If you set `required` to `false`, the argument will be ignored when it is `null` or `undefined`. When it has a value, that value will be validated appropriately.
 
 ## Nested Blueprints
 If a property of your Blueprint should implement another Blueprint, you can register the blueprint as such:
