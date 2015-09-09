@@ -24,6 +24,13 @@ var IFoo = new Hilary.Blueprint({
     nullable: {
         type: 'string',
         required: false
+    },
+    custom: {
+        validate: function (val, errors) {
+            if (val !== 42) {
+                errorArray.push('custom must be 42');
+            }            
+        }
     }
 });
 ```
@@ -43,7 +50,8 @@ var foo = {
         foo: 'bar'
     },
     func: function (arg1, arg2) {},
-    dec: 42.42
+    dec: 42.42,
+    custom: 42
 };
 
 IFoo.signatureMatches(foo, function (err, result) {
