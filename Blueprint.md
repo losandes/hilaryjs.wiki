@@ -86,7 +86,11 @@ IFooBar.inherits(IFoo);
 
 
 ## Custom Validation
-You can override the Blueprint validation for any property by setting the value of that property to an object literal with a validation function on it.
+You can override the Blueprint validation for any property by setting the value of that property to an object literal with a validation function on it. The validation function receives three arguments:
+
+* **propertyValue**: The value of the implementation property that matches on property name
+* **errorArray** (array): If your validation encounters any errors, they need to be pushed into this array. If the array is empty, validation passes, if it has any values, validation returns false.
+* **implementation**: The implementation that is being validated against the blueprint. This is supplied so you can validate across properties if necessary.
 
 ```JavaScript
 var ICustomFoo = new Hilary.Blueprint({
@@ -96,8 +100,8 @@ var ICustomFoo = new Hilary.Blueprint({
         args: ['arg1', 'arg2']
     },
     meaningOfLife: {
-        validate: function (meaningOfLife, errorArray) {
-            if (meaningOfLife !== 42) {
+        validate: function (meaningOfLife, errorArray, superComputer) {
+            if (superComputer.isReady && meaningOfLife !== 42) {
                 errorArray.push('Sorry, that is not the answer to the meaning of life, the universe and everything');
             }
         }
