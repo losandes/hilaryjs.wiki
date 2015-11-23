@@ -1,6 +1,6 @@
-There are several ways to register singletons. The first example can be used exclusively, if you want to keep it simple. Below we'll illustrate several registration techniques that result in a single instance of your module being resolved per application lifecycle.
+There are several ways to register singletons. Below we'll illustrate several registration techniques that result in a single instance of your module being resolved per application lifecycle.
 
-The easiest way to register a module as a singleton in Hilary is to set the ``singleton`` property to ``true`` in the module definition. This approach is necessary if you are loading modules out of order, and your module has dependencies. The singleton will be created the first time this module is resolved.
+The easiest way to register a module as a singleton in Hilary is to set the ``singleton`` property to ``true`` in the module definition. This approach is necessary if you are loading modules out of order, and your module has dependencies. The singleton will be created the first time this module is resolved. Note that, while a single instance will be used upon successful requests, this singleton pattern does not provide stateful singularity. because dependents receive the singleton through arguments in their function, they are operating on a copy.
 
 ```JavaScript
 // mySingleton.js
@@ -14,6 +14,52 @@ scope.register({
         };
     }
 });
+```
+
+To create a stateful singleton, the object that tracks your state must exist outside of your factory:
+
+```JavaScript
+(function (scope) {
+    'use strict';
+    
+    var state = {};
+
+    scope.register({
+        name: 'statefulSingleton',
+        singleton: true,
+        factory: function () {
+            var self = {
+                    get: undefined,
+                    set: undefined,
+                    exists: undefined,
+                    dispose: undefined
+                };
+
+            self.get = function (uid) {
+                return state[uid];
+            };
+
+            self.set = function (courseUid, value) {
+                state[uid] = value;
+            };
+
+            self.exists = function (courseUid) {
+                return state[uid];
+            };
+
+            self.dispose = function (uid) {
+                if (typeof uid === 'string') {
+                    sate[uid] = null;
+                } else {
+                    state = {};
+                }
+            };
+
+            return self;
+        }
+    });
+    
+}(Hilary.scope('example')));
 ```
 
 Singletons can also be registered by passing an object literal into the factory argument. This is useful if your module has no dependencies, if you are registering things like constants, or if you want to wrap your registration in an iffe to give properties application lifecycle state. The singleton will be created upon registration.
