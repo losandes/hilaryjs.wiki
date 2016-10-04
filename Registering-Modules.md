@@ -182,6 +182,8 @@ scope.register({
 });
 ```
 
+> Note that Hilary gracefully degrades to `require`, when a registered module is not found. You are not required to explicitly register modules that are listed in your package.json.
+
 ### Registering modules that implement blueprints
 If your module returns an object that implements a blueprint, you can name the blueprint(s) during module creation and take advantage of batch validation (see [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint) for more information)
 
