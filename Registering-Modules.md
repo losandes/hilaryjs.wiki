@@ -160,7 +160,11 @@ Now - to put it all together:
 ```
 
 ### Registering Node modules
-When registering node modules, it is a best practice is to register a factory that returns the result of the require function, instead of just registering the modules themselves. This approach reduces memory overhead in Hilary, and allows node to behave as it normally would when using `require` (i.e. node will to do it's own caching and GC, as normal)
+When using Hilary with Node.js, Hilary gracefully degrades to `require`, when a registered module is not found. There is no need to explicitly register built-in modules, such as `http`, or `crypto`, or to register the modules listed in your package.json.
+
+Yet, sometimes we have a need to register modules. For instance, we may wish to choose which modules to inject, depending on environment variables. We may simply want to change the name of a module.
+
+When registering Node.js modules that we would otherwise `require`, it is a best practice is to register a factory that returns the result of the require function. This approach reduces memory overhead in Hilary, and allows node to behave as it normally would when using `require` (i.e. node will to do it's own caching and GC, as normal)
 
 ```JavaScript
 var logger = require('morgan');
@@ -173,7 +177,7 @@ scope.register({
 });
 ```
 
-Of course you can also just `return require('foo');` in your factory, too. However, this is a blocking call, and may introduce undesirable latency at runtime.
+Of course you can also just `return require('foo');` in your factory, too. However, this is a blocking call, and it may introduce undesirable latency at runtime.
 
 ```JavaScript
 scope.register({
@@ -183,8 +187,6 @@ scope.register({
     }
 });
 ```
-
-> When using Hilary with Node.js, Hilary gracefully degrades to `require`, when a registered module is not found. There is no need to explicitly register built-in modules, such as `http`, or `crypto`, or to register the modules listed in your package.json.
 
 ### Registering modules that implement blueprints
 If your module returns an object that implements a blueprint, you can name the blueprint(s) during module creation and take advantage of batch validation (see [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint) for more information)
