@@ -76,7 +76,7 @@ Hilary.scope('app').Bootstrapper({
         scope.register(require('./www.js'));
     },
     onComposed: function (err, scope) {
-        if (!err) {
+        if (err) {
             throw err;
         }
 
