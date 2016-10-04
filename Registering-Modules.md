@@ -1,7 +1,7 @@
 ###tl;dr
 There are several combinations of registering modules that result in different behaviors.
 
-> Note that Hilary will attempt to resolve dependencies that are not registered by using Node.js' ``require`` or looking for globals on ``window``, as appropriate.
+> Note that Hilary will attempt to resolve dependencies that are not registered by using NodeJS' ``require`` or looking for globals on ``window``, as appropriate. For instance, there is no need to register `http` in a NodeJS app, and there is no need to register `jQuery` in the browser. You can simply depend on them.
 
 ```JavaScript
 // When a parameterless function is resolved, it will be executed and the
