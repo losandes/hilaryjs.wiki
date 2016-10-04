@@ -164,7 +164,7 @@ When using Hilary with Node.js, Hilary gracefully degrades to `require`, when a 
 
 Yet, sometimes we have a need to register modules. For instance, we may wish to choose which modules to inject, depending on environment variables. We may simply want to change the name of a module.
 
-When registering Node.js modules that we would otherwise `require`, it is a best practice is to register a factory that returns the result of the require function. This approach reduces memory overhead in Hilary, and allows node to behave as it normally would when using `require` (i.e. node will to do it's own caching and GC, as normal)
+When registering Node.js modules that we would otherwise `require`, it is a best practice to register a factory that returns the result of the require function that is set to a variable outside of the factory. This approach reduces memory overhead in Hilary, and lets Node.js manage caching and garbage collection as it normally would.
 
 ```JavaScript
 var logger = require('morgan');
