@@ -1,7 +1,7 @@
 ###tl;dr
 There are several combinations of registering modules that result in different behaviors.
 
-> Note that Hilary will attempt to resolve dependencies that are not registered by using NodeJS' ``require`` or looking for globals on ``window``, as appropriate. For instance, there is no need to register `http` in a NodeJS app, and there is no need to register `jQuery` in the browser. You can simply depend on them.
+> Note that Hilary will attempt to resolve dependencies that are not registered by using Node.js' ``require`` or looking for globals on ``window``, as appropriate. For instance, there is no need to register `http` in a Node.js app, and there is no need to register `jQuery` in the browser. You can simply depend on them.
 
 ```JavaScript
 // When a parameterless function is resolved, it will be executed and the
@@ -182,7 +182,7 @@ scope.register({
 });
 ```
 
-> Note that Hilary gracefully degrades to `require`, when a registered module is not found. You are not required to explicitly register modules that are listed in your package.json.
+> Note that Hilary gracefully degrades to `require`, when a registered module is not found. You are not required to explicitly register modules that are listed in your package.json, or that are built-in modules, such as `http`, or `crypto`.
 
 ### Registering modules that implement blueprints
 If your module returns an object that implements a blueprint, you can name the blueprint(s) during module creation and take advantage of batch validation (see [Blueprint](https://github.com/Acatar/hilaryjs/wiki/Blueprint) for more information)
