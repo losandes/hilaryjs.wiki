@@ -158,7 +158,7 @@ Now - to put it all together:
 ```
 
 ### Registering Node modules
-When registering node modules, it is a best practice is to register a factory that returns the result of the require function, instead of just registering the modules themselves. This approach reduces memory overhead in Hilary, and allows node to behave as it normally would when using the service-location anti-pattern (i.e. node will to do it's own caching and GC, as normal)
+When registering node modules, it is a best practice is to register a factory that returns the result of the require function, instead of just registering the modules themselves. This approach reduces memory overhead in Hilary, and allows node to behave as it normally would when using `require` (i.e. node will to do it's own caching and GC, as normal)
 
 ```JavaScript
 var logger = require('morgan');
@@ -171,7 +171,7 @@ scope.register({
 });
 ```
 
-Some developers say not to do it the way I'll demonstrate next, because lazy loading your modules can block the thread and cause other issues, but there are cases where this may be more desirable. For instance, if you are using the composition root pattern, require may be executed on startup, anyway.
+Of course you can also just `return require('foo');` in your factory, too. However, this is a blocking call, and may introduce undesirable latency at runtime.
 
 ```JavaScript
 scope.register({
