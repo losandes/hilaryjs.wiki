@@ -162,7 +162,7 @@ Now - to put it all together:
 ### Registering Node modules
 When using Hilary with Node.js, Hilary gracefully degrades to `require`, when a registered module is not found. There is no need to explicitly register built-in modules, such as `http`, or `crypto`, or to register the modules listed in your package.json.
 
-Yet, sometimes we have a need to register modules. For instance, we may wish to choose which modules to inject, depending on environment variables. We may simply want to change the name of a module.
+Yet, sometimes we have a need to register these modules. For instance, we may wish to choose which modules to inject, depending on environment variables. We may simply want to change the name of a module.
 
 When registering Node.js modules that we would otherwise `require`, it is a best practice to register a factory that returns the result of the require function that is set to a variable outside of the factory. This approach reduces memory overhead in Hilary, and lets Node.js manage caching and garbage collection as it normally would.
 
