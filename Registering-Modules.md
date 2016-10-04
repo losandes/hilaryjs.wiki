@@ -210,7 +210,7 @@ scope.register({
 });
 ```
 
-Then, if we register the following modules that implement the above blueprints, they can be [validated for signature implementation](https://github.com/losandes/hilaryjs/wiki/Blueprint#synchronous-validation) later.
+Then, if we register the following modules that implement the above blueprints, we can validate these modules, using [batch validation](https://github.com/losandes/hilaryjs/wiki/Blueprint#batch-validation), [onCompose](https://github.com/losandes/hilaryjs/wiki/Bootstrapper#finally---oncomposed).
 
 ```JavaScript
 // register a module that implements a single blueprint
