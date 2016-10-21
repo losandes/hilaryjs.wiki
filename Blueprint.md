@@ -26,9 +26,9 @@ var IFoo = new Hilary.Blueprint({
         required: false
     },
     custom: {
-        validate: function (val, errors) {
+        validate: function (val, errors, self) {
             if (val !== 42) {
-                errorArray.push('custom must be 42');
+                errors.push('custom must be 42');
             }            
         }
     }
