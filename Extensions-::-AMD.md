@@ -12,4 +12,4 @@ scope.require(['myFactory'], function (factory) {
 });
 ```
 
-Also see [Referencing Hilary in the Browser](https://github.com/Acatar/hilaryjs/wiki/Referencing-Hilary-in-the-Browser) for installation instructions.
+Also see [Referencing Hilary in the Browser](https://github.com/losandes/hilaryjs/wiki/Referencing-Hilary-in-the-Browser#the-amd-extension) for installation instructions.
