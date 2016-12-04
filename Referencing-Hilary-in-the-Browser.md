@@ -1,7 +1,7 @@
 Hilary does not depend on other libraries, unless you enable the Async option. All you need to do to use it in a web app is include it in a script tag.
 
 ```HTML
-<script src="[PATH]/release/[PATH]/release/hilary.min.js"></script>
+<script src="[PATH]/release/hilary.min.js"></script>
 ```
 
 ```JavaScript
