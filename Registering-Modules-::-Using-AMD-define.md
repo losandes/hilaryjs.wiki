@@ -1,4 +1,6 @@
-With the AMD extension, you can register modules, according to the AMD spec:
+**[Browser Only]** With the AMD extension, you can register modules, according to the AMD spec.
+
+> Also see [Using AMD Require](https://github.com/losandes/hilaryjs/wiki/Resolving-Modules-::-Using-AMD-require)
 
 ```JavaScript
 // with AMD, functions are executed when they are resolved
