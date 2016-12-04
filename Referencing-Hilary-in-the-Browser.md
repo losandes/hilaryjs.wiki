@@ -1,7 +1,7 @@
 Hilary does not depend on other libraries, unless you enable the Async option. All you need to do to use it in a web app is include it in a script tag.
 
 ```HTML
-<script src="hilary.min.js"></script>
+<script src="[PATH]/release/[PATH]/release/hilary.min.js"></script>
 ```
 
 ```JavaScript
@@ -12,8 +12,8 @@ Hilary.scope('myScope');
 Hilary's ``register`` and ``resolve`` functions accept proprietary arguments. If you prefer AMD syntax, ``define`` and ``register`` can be added with the AMD extension.
 
 ```HTML
-<script src="hilary.min.js"></script>
-<script src="hilary.amd.min.js"></script>
+<script src="[PATH]/release/hilary.min.js"></script>
+<script src="[PATH]/release/hilary.amd.min.js"></script>
 ```
 
 ```JavaScript
@@ -26,8 +26,8 @@ Hilary.scope('myScope').useAMD();
 While Hilary's async features are meant for the server, they can also be used in the browser. You must include [async.js](https://github.com/caolan/async) to take advantage of Hilary async features:
 
 ```HTML
-<script src="async.js"></script>
-<script src="hilary.min.js"></script>
+<script src="[PATH]/release/async.js"></script>
+<script src="[PATH]/release/hilary.min.js"></script>
 ```
 
 ```JavaScript
@@ -38,9 +38,9 @@ Hilary.scope('myScope').useAsync(async);
 The extensions are chainable:
 
 ```HTML
-<script src="async.js"></script>
-<script src="hilary.min.js"></script>
-<script src="hilary.amd.min.js"></script>
+<script src="[PATH]/release/async.js"></script>
+<script src="[PATH]/release/hilary.min.js"></script>
+<script src="[PATH]/release/hilary.amd.min.js"></script>
 ```
 
 ```JavaScript
