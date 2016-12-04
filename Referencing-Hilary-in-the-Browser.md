@@ -8,6 +8,27 @@ Hilary does not depend on other libraries, unless you enable the Async option. A
 Hilary.scope('myScope');
 ```
 
+### The module.exports extension
+Hilary's ``register`` function can be accessed using `module.exports` with the [module.exports extension](https://github.com/losandes/hilaryjs/wiki/Registering-Modules-::-Using-module.exports).
+
+```HTML
+<script src="[PATH]/release/hilary.min.js"></script>
+<script src="[PATH]/release/hilary.moduleExports.min.js"></script>
+```
+
+```JavaScript
+module.exports = {
+    scope: 'myApp',
+    name: 'myModule',
+    dependencines: [],
+    factory: function () {
+        'use strict';
+
+        // do something
+    }
+};
+```
+
 ### The AMD extension
 Hilary's ``register`` and ``resolve`` functions accept proprietary arguments. If you prefer AMD syntax, ``define`` and ``register`` can be added with the AMD extension.
 
