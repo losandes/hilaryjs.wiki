@@ -6,6 +6,7 @@
 4. [Creating Containers (scopes) and Child Containers](https://github.com/Acatar/hilaryjs/wiki/Creating-Containers-(scopes)-and-Child-Containers)
 5. [Registering Modules](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules)
     * [Auto Registration](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Auto-Registration-in-Node.js)
+    * [Using module.exports](https://github.com/losandes/hilaryjs/wiki/Registering-Modules-::-Using-module.exports)
     * [Using AMD define](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Using-AMD-define)
     * [Async](https://github.com/Acatar/hilaryjs/wiki/Registering-Modules-::-Async)
 6. [Resolving Modules](https://github.com/Acatar/hilaryjs/wiki/Resolving-Modules)
