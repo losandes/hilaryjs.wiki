@@ -1,4 +1,4 @@
-**[Browser Only]** Using the [AMD extension](https://github.com/losandes/hilaryjs/wiki/Extensions-::-AMD), you can resolve modules according to the AMD spec.
+**[Browser Only]** Using the [AMD extension](https://github.com/losandes/hilaryjs/wiki/Referencing-Hilary-in-the-Browser#the-amd-extension), you can resolve modules according to the AMD spec.
 
 > Also See [Using AMD define](https://github.com/losandes/hilaryjs/wiki/Registering-Modules-::-Using-AMD-define)
 
