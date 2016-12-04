@@ -1,6 +1,6 @@
 **[Browser Only]** You can also use `module.exports` syntax to register your modules. Beyond syntax candy, this allows you to decouple your modules from Hilary, making it easier to refactor, or inject global DI behaviors. 
 
-You have to add the script: `<script src="[PATH]/release/hilary.moduleExports.min.js" />`. Then you can define your modules like this:
+> You must [reference the module.exports extension](https://github.com/losandes/hilaryjs/wiki/Referencing-Hilary-in-the-Browser#the-moduleexports-extension) for this to work.
 
 ```JavaScript
 module.exports = {
