@@ -46,11 +46,11 @@ Hilary.scope('myScope').register({
 
 ```JavaScript
 // When a function with parameters is resolved, and dependencies are
-// declared as an empty array, Hilary will simply return the factory
+// declared as false, or an empty array, Hilary will simply return the factory
 // without executing it.
 Hilary.scope('myScope').register({
     name: 'myModule',
-    dependencies: [],
+    dependencies: false, // or [],
     factory: function (arg1, arg2) {
         return 'I wasn\'t initialized until I was manually executed '
                + 'by a factory that depended on me. Hopefully they '
