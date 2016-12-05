@@ -71,12 +71,12 @@ Hilary.scope('myScope').register({
 });
 ```
 
-The next example is much like the first, but the factory accepts an argument but declares an empty dependency array. Hilary will return the function as-is, since there is no information to help satisfy the arguments. This is useful for creating factories and registering functions directly. Alternatively, you can omit the dependencies property and define a parameterless function that returns the function that accepts the expectation argument.
+The next example is much like the first, but the factory accepts an argument but declares an empty dependency array, or sets `dependencies` to false. Hilary will return the function as-is, since there is no information to help satisfy the arguments. This is useful for creating factories and registering functions directly. Alternatively, you can omit the dependencies property and define a parameterless function that returns the function that accepts the expectation argument.
 
 ```JavaScript
 Hilary.scope('myScope').register({
     name: 'myFactory',
-    dependencies: [],
+    dependencies: false, // or [],
     factory: function(expectation) {
         return expectation;
     }
@@ -128,7 +128,7 @@ Now - to put it all together:
 
     scope.register({
         name: 'myFactory',
-        dependencies: [],
+        dependencies: false, // or [],
         factory: function(expectation) {
             return expectation;
         }
